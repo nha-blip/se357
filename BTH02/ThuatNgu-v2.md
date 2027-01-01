@@ -1,6 +1,6 @@
 # BTH02 – Bảng thuật ngữ v2
 
-Bản nháp của A, chờ B và C duyệt cùng [ND1](ND1-XungDot.md). Bảng gồm 24 mục của BTH01, trong đó sửa 10 mục, và thêm 9 mục mới. Mọi sơ đồ và RD dùng đúng tên ở cột **Thuật ngữ**.
+Bản nháp của A, chờ B và C duyệt cùng [ND1](ND1-XungDot.md). Bảng gồm 24 mục của BTH01, trong đó sửa 10 mục, và thêm 13 mục mới. Mọi sơ đồ và RD dùng đúng tên ở cột **Thuật ngữ**.
 
 | Mã | Thuật ngữ | Định nghĩa | Từ không dùng hoặc dễ nhầm | Thay đổi so với BTH01 |
 |---|---|---|---|---|
@@ -28,15 +28,30 @@ Bản nháp của A, chờ B và C duyệt cùng [ND1](ND1-XungDot.md). Bảng g
 | 22 | Kiểm duyệt | Người kiểm duyệt xét tin theo quy tắc công khai của chợ. | Khác kiểm tra tự động. Không bảo chứng chất lượng đồ | Chỉ phần do người làm (X-09) |
 | 23 | Thanh toán | Người mua trả đủ số tiền đã thống nhất. | Khác đặt cọc, chưa chứng minh đã giao đồ | |
 | 24 | Xác nhận đã nhận đồ | Người mua báo đã nhận món đồ. | Khác mốc người bán nhận tiền | |
-| 25 | Giao dịch | Một lần mua bán món đồ giữa một người bán và một người mua, từ lúc gửi đề nghị mua đến khi hoàn tất, hủy hoặc hết hạn. | Đơn, đơn hàng, thỏa thuận | Mới, dùng cho ND9 |
+| 25 | Giao dịch | Một lần mua bán món đồ giữa một người bán và một người mua, từ lúc chốt mua đến khi hoàn tất hoặc đã hủy. | Đơn, đơn hàng, thỏa thuận. Khác đề nghị mua | Mới, dùng cho ND9 |
 | 26 | Kiểm tra tự động | Máy xét từ ngữ và ảnh của tin để tìm dấu hiệu đáng ngờ trước khi công khai. | Khác kiểm duyệt. "Duyệt" gồm cả hai | Mới (X-09) |
 | 27 | Đánh giá người bán | Nhận xét của người mua về cách người bán giao dịch, như đúng hẹn và mô tả đúng. | Khác đánh giá món đồ | Mới (X-08) |
 | 28 | Hạn giữ chỗ | Thời điểm việc giữ chỗ tự kết thúc nếu chưa chốt mua. | Khác hạn trả lời đề nghị hủy | Mới (X-03) |
 | 29 | Hạn trả lời đề nghị hủy | Thời điểm cuối để bên còn lại trả lời đề nghị hủy. | Khác hạn giữ chỗ | Mới (X-04) |
 | 30 | Lịch sử giao dịch | Số liệu tổng hợp về các giao dịch trước của một người bán. | Không gồm người mua cũ, liên hệ, nơi hẹn | Mới (X-07) |
-| 31 | Đề nghị mua | Người mua báo muốn mua món đồ theo giá và điều kiện đã nêu. | Khác hỏi thông tin, khác chốt mua | Mới (X-01) |
+| 31 | Đề nghị mua | Người mua báo muốn mua món đồ theo giá và điều kiện đã nêu. Kết thúc khi được chọn, không được chọn, được rút lại hoặc tin ngừng bán. | Khác hỏi thông tin, khác chốt mua. Chưa phải giao dịch | Mới (X-01) |
 | 32 | Chủ đồ | Người đăng tin, gồm người bán, người đổi và người tặng. | Người đăng. Người bán chỉ dùng cho tin bán | Mới, dùng trong REQ-30 |
 | 33 | Hoàn tất | Trạng thái của giao dịch khi người bán đã nhận đủ tiền và người mua đã xác nhận nhận đồ. | Khác đã bán, là trạng thái của tin | Mới, theo REQ-29 |
+| 34 | Không được chọn | Kết quả của các đề nghị mua còn lại khi người bán chốt mua với người khác. | Khác đã hủy, chỉ dùng cho giao dịch | Mới, vòng đời đề nghị mua |
+| 35 | Tình trạng cọc | Một trong ba giá trị: chưa cọc, đã cọc, chưa rõ, xác định theo khai báo của hai bên. | Khác yêu cầu cọc ghi trên tin | Mới (X-04) |
+| 36 | Tranh chấp | Vụ việc về tiền cọc hoặc đồ khác mô tả mà hai bên không thống nhất, do người kiểm duyệt xem xét. | Khác báo cáo vi phạm, khác trạng thái của giao dịch | Mới (X-05) |
+| 37 | Mở bán lại | Người bán cho tin nhận đề nghị mua trở lại sau khi giao dịch bị hủy. | Không tự động. Tin bị phản ánh phải được kiểm tra trước | Mới (X-05) |
+
+**Đề nghị mua và giao dịch là hai vòng đời riêng**
+
+| | Đề nghị mua (31) | Giao dịch (25) |
+|---|---|---|
+| Số lượng | Một tin có thể có nhiều đề nghị mua cùng lúc | Một tin có tối đa một giao dịch đang diễn ra |
+| Bắt đầu | Người mua gửi đề nghị | Người bán xác nhận một đề nghị mua, tức là chốt mua |
+| Diễn biến | Đang chờ, có thể được giữ chỗ. Hết hạn giữ chỗ thì quay về đang chờ | Nhận cọc nếu có, nhận tiền, nhận đồ, đề nghị hủy |
+| Kết thúc | Được chọn, không được chọn, được rút lại, tin ngừng bán | Hoàn tất hoặc đã hủy |
+
+Khi người bán chốt mua với một người, mọi đề nghị mua khác của tin đó chuyển ngay sang "không được chọn". Nếu sau này tin được mở bán lại, những người đó gửi đề nghị mới.
 
 **Ba mốc dễ nhầm, theo thứ tự thời gian**
 
