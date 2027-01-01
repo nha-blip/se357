@@ -68,7 +68,7 @@ Số ô: 9 ô ×, 7 ô +, 7 ô ?, 82 ô –.
 | X-03 | Yếu | Hủy cần hai bên đồng ý, còn giữ chỗ thì tự kết thúc mà không cần ai đồng ý. | REQ-16, REQ-37 | Hạn giữ chỗ hết sau khi hai bên đã chốt mua | PV-07, PVC-08, PVC-10 (LOG-15) |
 | X-04 | Yếu | Người bán muốn chọn người mua khác nhưng giao dịch cũ chưa hủy được vì thiếu sự đồng ý. | REQ-12, REQ-16 | Đã chốt mua, một bên đề nghị hủy mà bên kia im lặng hoặc từ chối | PVB-08, PVC-08. Q15: 12/19 người từng đề nghị hủy bị từ chối (BTH01/LOG-02) |
 | X-05 | Yếu, giữa người bán và người mua | Người mua được kiểm tra đồ trước khi trả tiền, nhưng muốn thôi mua thì vẫn phải chờ người bán đồng ý. | REQ-16, REQ-45 | Khi kiểm tra thấy đồ khác mô tả | PVC-07. Q20: 17 người ngại đồ không như mô tả hoặc có lỗi |
-| X-06 | Yếu, giữa người bán và người mua | Người mua muốn xem đồ rồi mới trả tiền, còn người bán có thể đòi cọc trước. Riêng việc công khai yêu cầu cọc không gây xung đột. | REQ-45, REQ-56 | Người bán bắt buộc cọc trước khi cho xem đồ, và "trả tiền" được hiểu gồm cả tiền cọc | PVB-04, PVC-07. Q18: trong 23 người đã liên hệ người bán, 8 người có đề nghị cọc nhưng chưa đặt và 5 người đã đặt (bảng 8.2, LOG-09) |
+| X-06 | Yếu, giữa người bán và người mua | Người mua muốn xem đồ rồi mới trả tiền, còn người bán có thể đòi cọc trước. Riêng việc công khai yêu cầu cọc không gây xung đột. | REQ-45, REQ-56 | Người bán bắt buộc cọc trước khi cho xem đồ, và "trả tiền" được hiểu gồm cả tiền cọc | PVB-04, PVC-07, PVC-BS-01. Q18: trong 23 người đã liên hệ người bán, 8 người có đề nghị cọc nhưng chưa đặt và 5 người đã đặt (bảng 8.2, LOG-09) |
 | X-07 | Yếu, giữa người bán và người mua | Người mua muốn xem lịch sử giao dịch của người bán, nhưng lịch sử có thể làm lộ thông tin cá nhân. | REQ-32, REQ-42 | Lịch sử hiển thị tên người mua cũ, thông tin liên hệ hoặc nơi hẹn | PVC-05, PVC-10, S10 Điều 3 (LOG-16) |
 | X-08 | Thuật ngữ, cùng tên khác nghĩa | "Đánh giá" ở REQ-17 là về món đồ, ở REQ-41 là về người bán. | REQ-17, REQ-41 | – | PV-08, PVC-09, card sort thẻ 18 (LOG-11) |
 | X-09 | Thuật ngữ, cùng tên khác nghĩa | "Duyệt" ở REQ-20 có thể hiểu là người duyệt từng tin, ở REQ-22 thì máy kiểm tra trước. | REQ-20, REQ-22 | – | PV-10, QD-02, PV-BS-02 (LOG-04) |
@@ -84,9 +84,9 @@ Số ô: 9 ô ×, 7 ô +, 7 ô ?, 82 ô –.
 | X-01 | Phương án thứ ba | Người mua gửi đề nghị mua, người bán chọn và xác nhận. Lúc người bán xác nhận mới là chốt mua, và tin khóa ngay lúc đó. | Người bán vẫn tự chọn. Người được chọn có quyền mua chắc chắn. Trạng thái tin chính xác hơn (REQ-54). | A đồng ý, chờ B và C | A |
 | X-02 | Tách theo thời gian | Người bán tự chọn khi chưa giữ chỗ cho ai. Trong hạn giữ chỗ, không giữ chỗ hoặc chốt mua với người khác. | Tránh cho người mua đi lại vô ích như P03. Giảm thiệt hại (MT-04). Người bán chỉ phải chờ đến hết hạn. | A đồng ý, chờ B và C | A |
 | X-03 | Tách theo thời gian | Hạn giữ chỗ chỉ áp dụng trước khi chốt mua. Chốt mua rồi thì chỉ kết thúc bằng hoàn tất hoặc hủy. | Hai quy tắc không còn áp dụng cùng lúc. Cả hai bên đều biết giao dịch đang ở bước nào (REQ-54). | A đồng ý, chờ B và C | A |
-| X-04 | Tách theo ngữ cảnh | Đề nghị hủy có hạn trả lời. Hết hạn mà bên kia im lặng: **hai bên đã xác nhận chưa cọc** thì giao dịch tự hủy, đã cọc hoặc chưa rõ thì chuyển người kiểm duyệt xác minh. Bên kia từ chối thì giao dịch giữ nguyên và có thể gửi báo cáo vi phạm. Tình trạng cọc xác định theo phần 5. | Giúp bán kịp lúc (MT-01), vẫn bảo vệ người đã cọc. Tự hủy khi hết hạn là **đề xuất của nhóm**. PVB-08 chỉ cho biết nhóm của P02 chưa có hạn chờ chung và người ta thường tự tìm người khác sau một thời gian. | Đã sửa theo B. A đồng ý, chờ B và C | A |
+| X-04 | Tách theo ngữ cảnh | Đề nghị hủy có hạn trả lời. Hết hạn mà bên kia im lặng: **chưa trao tiền hoặc đồ** (hai bên đã xác nhận chưa cọc, chưa có mốc nhận tiền và mốc nhận đồ) thì giao dịch tự hủy, còn lại thì chuyển người kiểm duyệt xác minh. Bên kia từ chối thì giao dịch giữ nguyên và có thể gửi báo cáo vi phạm. Tình trạng cọc xác định theo phần 5. | Giúp bán kịp lúc (MT-01), vẫn bảo vệ người đã cọc. Tự hủy khi hết hạn là **đề xuất của nhóm**. PVB-08 chỉ cho biết nhóm của P02 chưa có hạn chờ chung và người ta thường tự tìm người khác sau một thời gian. | Đã sửa theo B. A đồng ý, chờ B và C | A |
 | X-05 | Tách theo ngữ cảnh | Nếu kiểm tra thấy đồ khác mô tả, người mua được dừng giao dịch ngay mà không cần người bán đồng ý. **Quy tắc này ưu tiên hơn X-04**: người bán bác lý do thì giao dịch vẫn đã hủy. Tiền cọc và việc mở bán lại được xử lý riêng theo phần 5. | Giảm thiệt hại cho người mua (MT-04). Lý do và bằng chứng được ghi lại để người kiểm duyệt xem xét. Dừng giao dịch **không bảo đảm được hoàn cọc**, vì chợ không giữ tiền (REQ-21, PVB-06). | Đã sửa theo B. A đồng ý, chờ B và C | A |
-| X-06 | Thương lượng, làm rõ từ ngữ | "Trả tiền" ở REQ-45 là thanh toán đủ, không gồm tiền cọc. Yêu cầu cọc phải ghi trên tin để người mua biết trước khi liên hệ. | Người bán vẫn được đòi cọc, người mua được chọn tin không đòi cọc. Rủi ro mất cọc chưa hết, chuyển sang ND2. | A đồng ý, chờ B và C. Nên hỏi lại P03 | A |
+| X-06 | Tách theo ngữ cảnh, làm rõ từ ngữ | "Trả tiền" ở REQ-45 là thanh toán đủ, không gồm tiền cọc. Món có giá **dưới 300.000 đồng** thì tin không được ghi yêu cầu cọc. **Từ 300.000 đồng trở lên** thì người bán được yêu cầu cọc, không bắt buộc, và phải ghi trên tin. | Món rẻ thì người mua không gặp rủi ro mất cọc, món đắt thì người bán có bảo đảm. Rủi ro mất cọc với món đắt chưa hết, chuyển sang ND2. | A đồng ý, chờ B và C. Ngưỡng lấy từ trả lời bổ sung của P03 (PVC-BS-01) | A |
 | X-07 | Phương án thứ ba | Lịch sử chỉ hiện số liệu tổng hợp: số giao dịch hoàn tất, số giao dịch bị hủy và thời gian tham gia. Không hiện người mua cũ, thông tin liên hệ hay nơi hẹn. | Giữ được yêu cầu riêng tư (REQ-32) mà người mua vẫn có căn cứ xét uy tín. | A đồng ý, chờ B và C | A |
 | X-08 | Mục từ chuẩn | Tách thành "Đánh giá món đồ" (18) và "Đánh giá người bán" (27). Sau khi nhận đồ, người mua đánh giá cả hai trong một lần. | Một tên cho một khái niệm. REQ-41 có dữ liệu để hiển thị. | A đồng ý, chờ B và C | A |
 | X-09 | Mục từ chuẩn | Tách thành "Kiểm tra tự động" (26) và "Kiểm duyệt" (22). "Duyệt" gồm cả hai. | P01 chấp nhận máy kiểm tra trước. Chỉ tin đáng ngờ mới phải chờ người, nên giảm thời gian chờ (REQ-53). | Đã giải quyết | A |
@@ -99,7 +99,7 @@ Các quy tắc này là đề xuất của nhóm, A đã đồng ý, chờ B và
 
 | Tình trạng cọc | Khi nào | Nếu hết hạn trả lời đề nghị hủy |
 |---|---|---|
-| Chưa cọc | Cả hai bên đã xác nhận không có cọc, và sau đó không bên nào báo có cọc. | Giao dịch tự hủy |
+| Chưa cọc | Cả hai bên đã xác nhận không có cọc, và sau đó không bên nào báo có cọc. | Giao dịch tự hủy, nếu cũng chưa có mốc nhận tiền và mốc nhận đồ. Đã có một trong hai mốc thì chuyển người kiểm duyệt xác minh |
 | Đã cọc | Người mua báo đã chuyển và người bán xác nhận đã nhận. | Không tự hủy. Chuyển người kiểm duyệt xác minh |
 | Chưa rõ | Mọi trường hợp còn lại: thiếu xác nhận của một bên, hoặc hai bên khai khác nhau. | Không tự hủy. Chuyển người kiểm duyệt xác minh |
 
@@ -112,12 +112,12 @@ Tin có yêu cầu cọc (REQ-56) chỉ cho biết điều kiện của người
 1. Chỉ áp dụng khi người mua đang kiểm tra đồ và chưa thanh toán đủ. Người đã trả đủ tiền trước khi nhận (5/32 người ở Q12) thì gửi báo cáo vi phạm.
 2. Người mua ghi lý do và gửi ảnh chỗ khác mô tả. Giao dịch chuyển sang "Đã hủy" với lý do "khác mô tả".
 3. Người bán nhận thông báo kèm lý do và được phản hồi. Phản hồi không khôi phục giao dịch.
-4. Sau khi hủy, chợ xử lý theo phản hồi của hai bên:
+4. Sau khi hủy, chợ xử lý theo phản hồi của hai bên. Bước này áp dụng cho mọi giao dịch đã hủy, không chỉ X-05 (ND5, bảng 3.4):
 
 | Tình huống | Xử lý |
 |---|---|
 | Người bán đồng ý lý do, và không có cọc hoặc hai bên xác nhận đã hoàn cọc | Kết thúc, không mở tranh chấp |
-| Thiếu xác nhận: người bán không phản hồi, tình trạng cọc chưa rõ, hoặc chưa ai xác nhận việc hoàn cọc | Người kiểm duyệt xác minh. Chỉ mở tranh chấp nếu lộ ra bất đồng |
+| Chưa đủ xác nhận của hai bên: người bán không phản hồi, tình trạng cọc chưa rõ, hoặc mới có một bên xác nhận đã hoàn cọc | Người kiểm duyệt xác minh. Chỉ mở tranh chấp nếu lộ ra bất đồng |
 | Hai bên bất đồng về lý do hủy hoặc việc hoàn cọc | Mở tranh chấp |
 
 Với X-05, giao dịch đã hủy rồi nên xác minh và tranh chấp không đổi trạng thái của nó. Với X-04, giao dịch ở trạng thái "Chờ xác minh" cho đến khi người kiểm duyệt xử lý xong.
@@ -147,14 +147,18 @@ Chưa sửa vào REQ-v1. Chỉ sửa khi nhóm duyệt phần 4.
 | REQ-37 | Việc giữ chỗ chưa chốt mua tự kết thúc khi hết hạn. | X-03 |
 | REQ-42 | Người mua xem số liệu tổng hợp về các giao dịch trước của người bán. | X-07 |
 | REQ-45 | Người mua được kiểm tra món đồ trước khi thanh toán đủ. | X-06 |
+| REQ-56 | Với món có giá từ 300.000 đồng trở lên, tin đăng cho biết người bán có yêu cầu đặt cọc hay không. Món dưới mức này không được yêu cầu cọc trên tin. | X-06 |
 
 Hạn giữ chỗ và hạn trả lời đề nghị hủy chưa có con số. P02 kể các khoảng chờ 2–6 giờ khi chưa cọc, 15–30 phút khi vắng hẹn và 24 giờ khi đã cọc (PVB-08). Đây là thời gian người ta chờ liên hệ hoặc chờ gặp, **không phải hạn trả lời đề nghị hủy**, nên chỉ dùng để tham khảo khi nhóm tự đặt hạn ở ND5.
+
+**Ngưỡng cọc 300.000 đồng** lấy từ trả lời bổ sung của P03 (PVC-BS-01, A ghi lại ngày 01/01/2027): món từ 300.000 đồng trở lên có thể cần cọc. Việc không cho ghi yêu cầu cọc với món dưới mức này là quy tắc nhóm suy ra, P03 không nói trực tiếp. Đây là ý kiến của một người mua, chưa hỏi người bán. Ba trường hợp đã biết không trái với ngưỡng: P03 không cọc khi mua sách 50.000 đồng (PVC-07) và khi hẹn mua bàn 200.000 đồng (PVC-08), còn tin iPhone 3 triệu đồng mà P02 từ chối thì có đòi cọc (PVB-04). Mức cọc tối đa chưa chốt. Chợ chỉ kiểm soát được yêu cầu cọc ghi trên tin, không ngăn được hai bên tự cọc bên ngoài.
 
 ## 7. Câu hỏi cho B và C
 
 1. **X-01:** đồng ý người bán xác nhận thì mới tính là chốt mua không? C cần câu trả lời này trước khi viết kịch bản.
-2. **X-04:** bên kia im lặng quá hạn và hai bên đã xác nhận chưa cọc thì giao dịch tự hủy. Quy tắc này khác với ý P01 là phải hai bên đồng ý (PV-07).
+2. **X-04:** bên kia im lặng quá hạn và chưa trao tiền hoặc đồ thì giao dịch tự hủy. Quy tắc này khác với ý P01 là phải hai bên đồng ý (PV-07).
 3. **X-05:** đồ khác mô tả thì người mua được dừng ngay không?
+4. **X-06:** đồng ý ngưỡng cọc 300.000 đồng không? Có cần giới hạn mức cọc tối đa không?
 
 ## 8. Số liệu khảo sát đã dùng
 
