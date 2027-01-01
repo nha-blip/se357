@@ -132,9 +132,25 @@ Cả nhóm phải ghi được ít nhất 3 lỗi nhất quán thật. Mỗi ng�
 |---|---|---|
 | 7/32 (Q4) | Người từng tìm đồ. 7 người chọn "đồ đã có người nhận" là khó khăn lớn nhất ở lần tìm gần nhất. | Xác suất một giao dịch đã chốt bị giao hụt |
 | 12/19 (Q15) | Người từng đề nghị hủy. 12 người bị bên kia từ chối ở lần gần nhất. | Tỷ lệ giao dịch bị hủy |
-| 8/43 (Q17) | Người từng giao nhận. 8 người giao hoặc nhận qua người giao hộ ở lần gần nhất. BTH01 ghi 8/51 vì tính cả 8 người chưa giao nhận. | Tỷ lệ giao nhầm người |
+| 8/43 (Q17) | Người từng giao nhận. 8 người giao hoặc nhận qua người giao hộ ở lần gần nhất. BTH01 ghi 8/51 vì tính trên tổng số phiếu. Xem tần suất Q17 bên dưới. | Tỷ lệ giao nhầm người |
 | 6/40 (SL-11) | Giao dịch đã chốt. 6 giao dịch bị hủy. Chưa rõ cách P02 ghi nhận. | Số liệu của toàn trường |
 | 4/32 (SL-12) | Cuộc hẹn. 4 cuộc có bên vắng. Chưa rõ cách P02 ghi nhận. | Số liệu của toàn trường |
+
+**Tần suất Q17** (nơi giao hoặc nhận đồ cũ lần gần nhất, chọn một đáp án, đếm từ 51 phiếu trong file Excel khảo sát)
+
+| Đáp án | Số người | Tính vào mẫu số |
+|---|---|---|
+| Trong trường, ngoài KTX | 12 | Có |
+| KTX | 8 | Có |
+| Nhà hoặc phòng trọ ngoài KTX | 8 | Có |
+| Nơi công cộng khác | 7 | Có |
+| Qua người giao hộ | 8 | Có |
+| **Cộng, đã từng giao nhận** | **43** | |
+| Chưa giao nhận | 8 | Không |
+| Khác, không nhớ, bỏ trống | 0 | |
+| **Tổng số phiếu** | **51** | |
+
+Hai nhóm 8 người là khác nhau. Cả 8 người "chưa giao nhận" đều chọn "chưa tham gia" ở Q2. Cả 8 người giao qua người giao hộ đều từng tìm mua, hỏi mua hoặc đăng bán.
 
 Nếu không có dữ liệu đếm theo giao dịch, ghi Likelihood là **xác suất ước lượng**, kèm tên người ước lượng và căn cứ. Không chép thẳng tỷ lệ khảo sát vào cột Likelihood.
 

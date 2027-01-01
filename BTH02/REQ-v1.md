@@ -118,7 +118,7 @@ Bản nháp của A, đã sửa theo góp ý của B, chờ B và C duyệt. Dan
 | REQ-31 · Biết hạn lấy đồ khi chủ đồ trả phòng | Chỉ có nguồn tài liệu, chưa phỏng vấn sinh viên sắp ra trường |
 | REQ-43 · Người duyệt yêu cầu bổ sung ảnh | Phụ thuộc phương án duyệt tin được chọn ở ND4 |
 | REQ-46 · Người quản lý theo dõi trạng thái giao dịch | Chỉ P02 đề xuất, cần xét quyền riêng tư trước |
-| REQ-52 · Người nhận thay xác nhận bàn giao | Là trường hợp riêng (8/43 người từng giao nhận ở Q17). Có thể đưa lại ở ND3 nếu rủi ro giao nhầm cao |
+| REQ-52 · Người nhận thay xác nhận bàn giao | Là trường hợp riêng (8/43 người từng giao nhận ở Q17, xem tần suất trong kế hoạch, mục 4). Có thể đưa lại ở ND3 nếu rủi ro giao nhầm cao |
 
 ## 4. Ba điểm cần duyệt
 
