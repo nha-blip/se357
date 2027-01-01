@@ -1,0 +1,131 @@
+# Kế hoạch BTH02 cho 3 người (kèm phần BTH01 còn thiếu)
+
+Đề tài: Chợ đồ cũ sinh viên trong trường. Ba người ghi là **A**, **B** và **C**. ND là nội dung thực hành trong đề BTH02.
+
+**Cách chia:** A giữ mạch yêu cầu, B giữ mạch rủi ro và dữ liệu, C giữ mạch kịch bản và hành vi.
+
+**Kiểm tra chéo:** A kiểm tra bài của B, B kiểm tra bài của C, C kiểm tra bài của A. Buổi báo cáo có hỏi đáp nên cả ba đều phải giải thích được toàn bài.
+
+| | A · Yêu cầu | B · Rủi ro và dữ liệu | C · Kịch bản và hành vi |
+|---|---|---|---|
+| Trước buổi 1 | Rút gọn REQ, bổ sung loại và yêu cầu phi chức năng | Tạo bảng tính, hỏi P02 và thành viên phụ trách form | Viết 3 kịch bản |
+| Buổi 1 | ND1: xung đột, thuật ngữ v2 | ND2: bảng rủi ro, lưới, Exposure | ND2: cây rủi ro, tập cắt |
+| Buổi 2 | ND4: AHP, REQ-v2. ND5 | ND3: RRL, DDP. Bắt đầu ER | ND4: so sánh 3 phương án. Bắt đầu event trace |
+| Buổi 3 | ND7: use case | ND6: ngữ cảnh, vấn đề, ER. ND7: DFD | ND8: event trace, activity. ND9: máy trạng thái |
+| Điểm phụ trách (ước tính) | 26,5 | 26 | 27,5 |
+
+20 điểm còn lại là phần chung: ND10 (12 điểm), báo cáo và đóng góp cá nhân (8 điểm). Đề chỉ cho điểm theo từng ND, nên điểm của ND2, ND4, ND7 được chia đôi để ước tính.
+
+## 1. Chốt trước khi chia việc
+
+Cả nhóm dùng **một chức năng lõi cho mọi sơ đồ: giữ chỗ, chốt mua và giao nhận một món đồ**. Nếu mỗi người chọn một chức năng khác nhau thì ND10 sẽ không khớp.
+
+- **Thực thể có vòng đời (ND9):** Giao dịch. Từ này chưa có trong bảng thuật ngữ 1.5, cần thêm vào bản v2.
+- **Tên file bảng tính:** đề gọi là LOG-02, nhưng BTH01 đã có mục mang mã LOG-02. Khi dẫn mục cũ, ghi "BTH01/LOG-02".
+- **Nơi làm việc:** một bảng tính chung có công thức, một thư mục `.drawio`, một file RD. Mỗi sơ đồ chỉ một người sửa.
+
+## 2. Phần BTH01 còn thiếu (xong trước buổi 1)
+
+| Việc | Vì sao BTH02 cần | Ai | Xong khi |
+|---|---|---|---|
+| **Ba kịch bản** (chính, bất thường, phản). BTH01 đã bỏ Bài 5 nên chưa có. | ND2 cần 3 WHAT-IF. ND8 và ND9 cần kịch bản chính và ngoại lệ. | C | Mỗi kịch bản đánh số bước, ghi ai làm gì, hệ thống phản hồi gì, kèm mã nguồn |
+| **Yêu cầu phi chức năng.** Trong 52 REQ chỉ có 5 mục loại này: REQ-01, 02, 26, 27 là mục tiêu kinh doanh, chỉ REQ-32 ở mức hệ thống. | ND5 cần ít nhất 3, có số đo. ND1 và ND4 dùng chúng để giải thích lựa chọn. | A | Thêm ít nhất 2 mục, có nguồn |
+| **Loại "ràng buộc" và "giả định".** BTH01 chưa phân loại này. | Đề yêu cầu ghi loại cho từng REQ. RD có mục riêng. | A | Mọi REQ có loại. Gợi ý: REQ-21 là ràng buộc, việc trường cho xác minh sinh viên (REQ-40) là giả định |
+| **Cách P02 đếm số liệu (4.3):** 7 ngày nào, biết 6/40 ca hủy và 4/32 ca vắng hẹn từ đâu. | Hai tỷ lệ này là số liệu đầu vào cho Exposure. Số không nguồn bị trừ 5 điểm. | B | Bổ sung vào 4.3. Nếu P02 không trả lời được thì bỏ hai tỷ lệ |
+| **Kênh và ngày phát phiếu (4.2),** số người từ chối hoặc bỏ dở nếu biết. | Ghi hạn chế khi dùng số khảo sát. | B hỏi thành viên phụ trách form | Bổ sung 4.2 và sửa câu "Chưa rõ kênh phát" ở 4.4 |
+
+Không làm lại storyboard, Kano và nguyên mẫu. Nếu BTH01 chưa nộp thì sửa bài và xuất lại PDF. Nếu đã nộp thì ghi các bổ sung này vào BTH02.
+
+## 3. Lịch làm việc
+
+### Trước buổi 1
+
+- [ ] **A:** Rút 52 REQ còn 20–30, mỗi mục có mã, mô tả một dòng, nguồn, loại và dấu "mơ hồ" nếu có.
+  - Bốn mục tiêu kinh doanh REQ-01, 02, 26, 27 đã trùng với MT-01–MT-04, chuyển sang phần mục tiêu.
+  - Xem xét gộp: 05–28–47, 04–39, 07–49, 06–33, 08–50, 36–37, 17–18–25, 14–29, 19–44. Gộp hết thì còn khoảng 37.
+  - Hoãn thêm khoảng 10 mục, ví dụ REQ-23, 31, 43, 46, 52. Mỗi mục gộp, hoãn hoặc bỏ đều ghi lý do.
+- [ ] **C:** Viết ba kịch bản.
+  - Chính: tìm đồ, nhắn tin, giữ chỗ, chốt mua, hẹn, xem đồ, thanh toán, xác nhận đã nhận.
+  - Bất thường: một bên không đến hoặc im lặng đến khi hết hạn giữ chỗ (PVC-08, PVB-08).
+  - Phản: người bán đã chốt với người này rồi bán cho người khác (PVC-08).
+- [ ] **B:** Tạo bảng tính LOG-02 đủ 7 cột theo đề và các trang cho ND1–ND4. Hỏi P02 cách đếm số liệu, hỏi thành viên phụ trách form về kênh và ngày phát phiếu.
+- [ ] **Chung:** Đọc chéo và chốt danh sách REQ, kịch bản.
+
+### Buổi 1: xung đột và rủi ro
+
+- [ ] **A · ND1:** Ma trận 12–15 REQ, ít nhất 6 xung đột, thuật ngữ v2.
+- [ ] **B · ND2:** Ít nhất 10 rủi ro, lưới định tính, Exposure cho 6 rủi ro cao nhất.
+- [ ] **C · ND2:** Cây rủi ro từ 3 tầng có AND và OR, tập cắt. Sau đó đề xuất ít nhất 2 biện pháp cho mỗi rủi ro trong 3 rủi ro đầu.
+- [ ] **Chung (30 phút cuối):** Kiểm tra chéo, chốt 6 rủi ro và 5–6 biện pháp để B làm ND3.
+
+**Mốc:** có ma trận xung đột và cây rủi ro.
+
+### Buổi 2: biện pháp, ưu tiên, viết yêu cầu
+
+- [ ] **B · ND3:** RRL cho 3 rủi ro đầu, DDP với 4 mục tiêu MT-01–MT-04, ngân sách 60%, REQ-N mới.
+- [ ] **C · ND4:** So sánh 3 phương án duyệt tin, ít nhất 5 tiêu chí, độ nhạy ±0,1.
+- [ ] **Chung · ND4:** Mỗi người tự so sánh cặp 6–8 REQ, rồi thống nhất một ma trận cho giá trị và một ma trận cho chi phí.
+- [ ] **A · ND4:** Tính AHP và CR, vẽ đồ thị giá trị – chi phí, lập REQ-v2.
+- [ ] **C:** Rà LOG-02, mỗi mục đều có quyết định và lý do.
+
+**Mốc bắt buộc:** giảng viên ký nhận REQ-v2 và LOG-02. Làm xong mốc này rồi mới chuyển sang các việc dưới đây. Việc nào chưa kịp thì làm giữa buổi 2 và buổi 3.
+
+- [ ] **A · ND5:** Sửa đoạn mẫu, viết lại 10 REQ theo Phụ lục A (ít nhất 3 mục phi chức năng), bảng quyết định, nhóm REQ theo một tiêu chí.
+- [ ] **B · ND6:** Chốt thực thể và thuộc tính của ER trước buổi 3, vì sơ đồ của A và C phải dùng đúng các tên này.
+- [ ] **C · ND8:** Lập danh sách sự kiện cho event trace, kèm thuộc tính và bên gửi, bên nhận.
+
+### Buổi 3: sơ đồ
+
+- [ ] **A · ND7:** 6–10 use case có include và extend, bảng truy xuất use case với REQ. Hoàn tất ND5 nếu còn.
+- [ ] **B · ND6:** Ngữ cảnh (so với sơ đồ BTH01), vấn đề, ER.
+- [ ] **B · ND7:** DFD mức 0 và mức 1, kèm quy tắc biến đổi.
+- [ ] **C · ND8:** Event trace chính và ngoại lệ, activity có swimlane và fork/join, đoạn so sánh.
+- [ ] **C · ND9:** Máy trạng thái Giao dịch, ít nhất 6 trạng thái và 3 guard, các vết, bảng kiểm guard.
+
+**Mốc:** xin giảng viên góp ý sơ đồ tại lớp. Nên có ER và event trace trước để được góp ý sớm. A xong trước thì đối chiếu tên trên các sơ đồ với thuật ngữ v2.
+
+### Một tuần ngoài lớp
+
+| Ngày | A | B | C |
+|---|---|---|---|
+| 1–2 | Hoàn tất ND5 và use case | Hoàn tất ND6 và DFD | Hoàn tất ND8 và ND9 |
+| 3 | Kiểm tra DFD với ER, use case với REQ | Kiểm tra event trace và máy trạng thái với ER | Kiểm tra use case và REQ với kịch bản |
+| 4–5 | Ghép RD mục 1 và 2, bảng truy xuất | Ghép phụ lục: LOG-02, DDP, AHP | Ghép RD mục 3, lập bảng kiểm nhất quán |
+| 6 | Sửa lỗi nhất quán ở phần mình, ghi trước và sau | Sửa lỗi nhất quán ở phần mình, viết nhận xét khoảng 150 từ | Sửa lỗi nhất quán ở phần mình, làm slide tối đa 8 trang |
+| 7 | Đọc lại toàn bộ RD | Kiểm tra công thức, đóng gói, nộp | Tổng hợp nhật ký đóng góp |
+
+Cả nhóm phải ghi được ít nhất 3 lỗi nhất quán thật. Mỗi người tự ghi nhật ký đóng góp sau từng buổi. Trước buổi báo cáo, cả ba tập trình bày 10 phút một lần.
+
+## 4. Chất liệu có sẵn từ BTH01
+
+Đây là gợi ý để bắt đầu nhanh. Nhóm cần tự đánh giá lại loại và cách giải quyết.
+
+| Dùng cho | Gợi ý | Nguồn |
+|---|---|---|
+| Xung đột mạnh | REQ-20 (duyệt mọi tin trước) với REQ-22 (chỉ chuyển tin đáng ngờ cho người duyệt) | LOG-04 |
+| Xung đột yếu | REQ-12 (người bán chọn người mua) với REQ-24 (khóa tin cho người chốt đầu tiên). Điều kiện biên: có người trả giá cao hơn sau khi đã chốt. | LOG-01 |
+| Xung đột yếu | REQ-16 (hủy khi hai bên đồng ý) với REQ-37 (giữ chỗ tự hết hạn). Điều kiện biên: hết hạn khi đã chốt hoặc đã cọc. | LOG-15 |
+| Xung đột thuật ngữ | "Đánh giá" món đồ (REQ-17) và "đánh giá" người bán (REQ-41) | LOG-11 |
+| Hai nhóm bên liên quan | Người bán muốn nhận cọc, người mua muốn kiểm tra trước khi trả tiền (REQ-45) | LOG-09 |
+| Hai nhóm bên liên quan | Xem lịch sử người bán (REQ-42) với bảo vệ thông tin cá nhân (REQ-32) | LOG-16 |
+| Gốc cây rủi ro | Người mua đã chốt nhưng đến nơi không nhận được đồ | PVC-08 |
+| Số liệu cho rủi ro | Đồ đã có người nhận 7/32 (Q4), bị từ chối hủy 12/19 (Q15), giao qua người khác 8/51 (Q17). Thêm hủy 6/40 và vắng hẹn 4/32 nếu P02 giải thích được. | 4.3, 4.4 |
+| Ba phương án ở ND4 | Duyệt trước mọi tin, chỉ duyệt trước tin đáng ngờ, duyệt sau khi có phản ánh | LOG-04, VX2 |
+| Bảng quyết định | Xử lý đề nghị hủy theo 3 điều kiện: đã cọc, đã hết hạn giữ chỗ, bên kia đồng ý | LOG-02, LOG-15 |
+| Chuyên biệt hóa trong ER | Tin đăng gồm tin bán, tin đổi, tin tặng | REQ-30, thuật ngữ 04 |
+| Trạng thái của Giao dịch | Đang thương lượng, Đang giữ chỗ, Đã chốt, Đã thanh toán, Chờ trả lời hủy, Hoàn tất, Đã hủy, Hết hạn | Thuật ngữ 10, 11, 13, 23, 24 |
+
+Severity, Impact, Reduction và chi phí phần lớn là nhóm tự ước lượng. Ghi rõ ai ước lượng và dựa vào đâu ngay bên cạnh con số.
+
+## 5. Kiểm tra trước khi nộp
+
+- [ ] Mọi REQ, xung đột, rủi ro, sơ đồ đều có mã và dẫn được về nguồn BTH01 (thiếu: −5)
+- [ ] Mở bảng tính, bấm vào các ô kết quả thấy công thức (dán số: −5)
+- [ ] Mọi con số có nguồn (thiếu: −5)
+- [ ] Trọng số có tổng bằng 1, CR không quá 0,1
+- [ ] Mỗi sơ đồ có tiêu đề, phạm vi, danh sách REQ, ảnh và file nguồn, tối đa khoảng 12 phần tử chính
+- [ ] Tên trên mọi sơ đồ giống bảng thuật ngữ v2
+- [ ] Đủ 5 phần hồ sơ, đặt tên `BTH02_<Nhóm>_<mô tả>`
+- [ ] Nộp đúng hạn (muộn: −10% mỗi ngày)
+
+Nếu thiếu thời gian, bỏ các phần đề ghi tùy chọn hoặc nâng cao trước: R-net, SADT, statechart song song.
