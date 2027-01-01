@@ -1,6 +1,6 @@
 # BTH02 – Bảng thuật ngữ v2
 
-Bản nháp của A, chờ B và C duyệt cùng [ND1](ND1-XungDot.md). Bảng gồm 24 mục của BTH01, trong đó sửa 10 mục, và thêm 13 mục mới. Mọi sơ đồ và RD dùng đúng tên ở cột **Thuật ngữ**.
+Bản nháp của A, chờ B và C duyệt cùng [ND1](ND1-XungDot.md). Bảng gồm 24 mục của BTH01, trong đó sửa 10 mục, và thêm 14 mục mới. Mọi sơ đồ và RD dùng đúng tên ở cột **Thuật ngữ**.
 
 | Mã | Thuật ngữ | Định nghĩa | Từ không dùng hoặc dễ nhầm | Thay đổi so với BTH01 |
 |---|---|---|---|---|
@@ -37,10 +37,11 @@ Bản nháp của A, chờ B và C duyệt cùng [ND1](ND1-XungDot.md). Bảng g
 | 31 | Đề nghị mua | Người mua báo muốn mua món đồ theo giá và điều kiện đã nêu. Kết thúc khi được chọn, không được chọn, được rút lại hoặc tin ngừng bán. | Khác hỏi thông tin, khác chốt mua. Chưa phải giao dịch | Mới (X-01) |
 | 32 | Chủ đồ | Người đăng tin, gồm người bán, người đổi và người tặng. | Người đăng. Người bán chỉ dùng cho tin bán | Mới, dùng trong REQ-30 |
 | 33 | Hoàn tất | Trạng thái của giao dịch khi người bán đã nhận đủ tiền và người mua đã xác nhận nhận đồ. | Khác đã bán, là trạng thái của tin | Mới, theo REQ-29 |
-| 34 | Không được chọn | Kết quả của các đề nghị mua còn lại khi người bán chốt mua với người khác. | Khác đã hủy, chỉ dùng cho giao dịch | Mới, vòng đời đề nghị mua |
-| 35 | Tình trạng cọc | Một trong ba giá trị: chưa cọc, đã cọc, chưa rõ, xác định theo khai báo của hai bên. | Khác yêu cầu cọc ghi trên tin | Mới (X-04) |
-| 36 | Tranh chấp | Vụ việc về tiền cọc hoặc đồ khác mô tả mà hai bên không thống nhất, do người kiểm duyệt xem xét. | Khác báo cáo vi phạm, khác trạng thái của giao dịch | Mới (X-05) |
+| 34 | Không được chọn | Kết quả của đề nghị mua khi người bán từ chối đề nghị đó, hoặc khi người bán chốt mua với người khác. | Bị từ chối. Khác đã hủy, chỉ dùng cho giao dịch | Mới, vòng đời đề nghị mua |
+| 35 | Tình trạng cọc | Một trong ba giá trị: chưa cọc, đã cọc, chưa rõ. Chưa cọc chỉ dùng khi hai bên đã xác nhận. | Khác yêu cầu cọc ghi trên tin | Mới (X-04) |
+| 36 | Tranh chấp | Vụ việc mà hai bên bất đồng về lý do hủy hoặc việc hoàn cọc, do người kiểm duyệt xem xét. | Khác xác minh giao dịch, khác báo cáo vi phạm, khác trạng thái của giao dịch | Mới (X-05) |
 | 37 | Mở bán lại | Người bán cho tin nhận đề nghị mua trở lại sau khi giao dịch bị hủy. | Không tự động. Tin bị phản ánh phải được kiểm tra trước | Mới (X-05) |
+| 38 | Xác minh giao dịch | Người kiểm duyệt hỏi hai bên và xem bằng chứng khi thiếu xác nhận về cọc hoặc lý do hủy. | Khác tranh chấp, khác xác minh sinh viên (REQ-40) | Mới (X-04, X-05) |
 
 **Đề nghị mua và giao dịch là hai vòng đời riêng**
 
@@ -51,7 +52,10 @@ Bản nháp của A, chờ B và C duyệt cùng [ND1](ND1-XungDot.md). Bảng g
 | Diễn biến | Đang chờ, có thể được giữ chỗ. Hết hạn giữ chỗ thì quay về đang chờ | Nhận cọc nếu có, nhận tiền, nhận đồ, đề nghị hủy |
 | Kết thúc | Được chọn, không được chọn, được rút lại, tin ngừng bán | Hoàn tất hoặc đã hủy |
 
-Khi người bán chốt mua với một người, mọi đề nghị mua khác của tin đó chuyển ngay sang "không được chọn". Nếu sau này tin được mở bán lại, những người đó gửi đề nghị mới.
+Một đề nghị mua chuyển ngay sang "không được chọn" trong hai trường hợp:
+
+- Người bán từ chối đề nghị đó, ví dụ vì giá thấp. Tin vẫn mở và người mua có thể gửi đề nghị khác.
+- Người bán chốt mua với người khác. Mọi đề nghị còn lại của tin kết thúc cùng lúc. Nếu sau này tin được mở bán lại, những người đó gửi đề nghị mới.
 
 **Ba mốc dễ nhầm, theo thứ tự thời gian**
 

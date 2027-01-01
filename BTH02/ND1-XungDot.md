@@ -84,7 +84,7 @@ Số ô: 9 ô ×, 7 ô +, 7 ô ?, 82 ô –.
 | X-01 | Phương án thứ ba | Người mua gửi đề nghị mua, người bán chọn và xác nhận. Lúc người bán xác nhận mới là chốt mua, và tin khóa ngay lúc đó. | Người bán vẫn tự chọn. Người được chọn có quyền mua chắc chắn. Trạng thái tin chính xác hơn (REQ-54). | A đồng ý, chờ B và C | A |
 | X-02 | Tách theo thời gian | Người bán tự chọn khi chưa giữ chỗ cho ai. Trong hạn giữ chỗ, không giữ chỗ hoặc chốt mua với người khác. | Tránh cho người mua đi lại vô ích như P03. Giảm thiệt hại (MT-04). Người bán chỉ phải chờ đến hết hạn. | A đồng ý, chờ B và C | A |
 | X-03 | Tách theo thời gian | Hạn giữ chỗ chỉ áp dụng trước khi chốt mua. Chốt mua rồi thì chỉ kết thúc bằng hoàn tất hoặc hủy. | Hai quy tắc không còn áp dụng cùng lúc. Cả hai bên đều biết giao dịch đang ở bước nào (REQ-54). | A đồng ý, chờ B và C | A |
-| X-04 | Tách theo ngữ cảnh | Đề nghị hủy có hạn trả lời. Hết hạn mà bên kia im lặng: **chắc chắn chưa cọc** thì giao dịch tự hủy, đã cọc hoặc chưa rõ thì chuyển người kiểm duyệt. Bên kia từ chối thì giao dịch giữ nguyên và có thể gửi báo cáo vi phạm. Tình trạng cọc xác định theo phần 5. | Giúp bán kịp lúc (MT-01), vẫn bảo vệ người đã cọc. Tự hủy khi hết hạn là **đề xuất của nhóm**. PVB-08 chỉ cho biết nhóm của P02 chưa có hạn chờ chung và người ta thường tự tìm người khác sau một thời gian. | Đã sửa theo B. A đồng ý, chờ B và C | A |
+| X-04 | Tách theo ngữ cảnh | Đề nghị hủy có hạn trả lời. Hết hạn mà bên kia im lặng: **hai bên đã xác nhận chưa cọc** thì giao dịch tự hủy, đã cọc hoặc chưa rõ thì chuyển người kiểm duyệt xác minh. Bên kia từ chối thì giao dịch giữ nguyên và có thể gửi báo cáo vi phạm. Tình trạng cọc xác định theo phần 5. | Giúp bán kịp lúc (MT-01), vẫn bảo vệ người đã cọc. Tự hủy khi hết hạn là **đề xuất của nhóm**. PVB-08 chỉ cho biết nhóm của P02 chưa có hạn chờ chung và người ta thường tự tìm người khác sau một thời gian. | Đã sửa theo B. A đồng ý, chờ B và C | A |
 | X-05 | Tách theo ngữ cảnh | Nếu kiểm tra thấy đồ khác mô tả, người mua được dừng giao dịch ngay mà không cần người bán đồng ý. **Quy tắc này ưu tiên hơn X-04**: người bán bác lý do thì giao dịch vẫn đã hủy. Tiền cọc và việc mở bán lại được xử lý riêng theo phần 5. | Giảm thiệt hại cho người mua (MT-04). Lý do và bằng chứng được ghi lại để người kiểm duyệt xem xét. Dừng giao dịch **không bảo đảm được hoàn cọc**, vì chợ không giữ tiền (REQ-21, PVB-06). | Đã sửa theo B. A đồng ý, chờ B và C | A |
 | X-06 | Thương lượng, làm rõ từ ngữ | "Trả tiền" ở REQ-45 là thanh toán đủ, không gồm tiền cọc. Yêu cầu cọc phải ghi trên tin để người mua biết trước khi liên hệ. | Người bán vẫn được đòi cọc, người mua được chọn tin không đòi cọc. Rủi ro mất cọc chưa hết, chuyển sang ND2. | A đồng ý, chờ B và C. Nên hỏi lại P03 | A |
 | X-07 | Phương án thứ ba | Lịch sử chỉ hiện số liệu tổng hợp: số giao dịch hoàn tất, số giao dịch bị hủy và thời gian tham gia. Không hiện người mua cũ, thông tin liên hệ hay nơi hẹn. | Giữ được yêu cầu riêng tư (REQ-32) mà người mua vẫn có căn cứ xét uy tín. | A đồng ý, chờ B và C | A |
@@ -95,22 +95,32 @@ Số ô: 9 ô ×, 7 ô +, 7 ô ?, 82 ô –.
 
 Các quy tắc này là đề xuất của nhóm, A đã đồng ý, chờ B và C. Dùng cho bảng quyết định ở ND5 và máy trạng thái ở ND9.
 
-**Xác định tình trạng cọc.** Người mua báo đã chuyển cọc, người bán xác nhận đã nhận.
+**Xác định tình trạng cọc.** Hai bên xác nhận có cọc hay không ngay lúc chốt mua: người mua khai khi gửi đề nghị mua, người bán xác nhận khi chốt. Phải làm ở bước này vì đến lúc hủy, một bên có thể đã im lặng và không xác nhận được nữa. Nếu chuyển cọc sau khi chốt mua, người mua báo đã chuyển và người bán xác nhận đã nhận.
 
 | Tình trạng cọc | Khi nào | Nếu hết hạn trả lời đề nghị hủy |
 |---|---|---|
-| Chưa cọc | Không bên nào báo có cọc. Thông báo đề nghị hủy ghi rõ "chưa cọc" và cả hai bên được sửa trước khi hết hạn. | Giao dịch tự hủy |
-| Đã cọc | Người mua báo đã chuyển và người bán xác nhận đã nhận. | Chuyển người kiểm duyệt |
-| Chưa rõ | Chỉ một bên báo có cọc, hoặc hai bên khai khác nhau. | Không tự hủy. Người kiểm duyệt xem biên lai và tin nhắn trước |
+| Chưa cọc | Cả hai bên đã xác nhận không có cọc, và sau đó không bên nào báo có cọc. | Giao dịch tự hủy |
+| Đã cọc | Người mua báo đã chuyển và người bán xác nhận đã nhận. | Không tự hủy. Chuyển người kiểm duyệt xác minh |
+| Chưa rõ | Mọi trường hợp còn lại: thiếu xác nhận của một bên, hoặc hai bên khai khác nhau. | Không tự hủy. Chuyển người kiểm duyệt xác minh |
 
 Tin có yêu cầu cọc (REQ-56) chỉ cho biết điều kiện của người bán, không chứng minh người mua đã cọc.
+
+**Rủi ro còn lại, chuyển sang ND2:** hai bên đã xác nhận chưa cọc, sau đó người mua chuyển cọc ngoài chợ mà không ai báo. Giao dịch vẫn có thể tự hủy. Khi đó người mua gửi báo cáo vi phạm kèm biên lai.
 
 **Khi người mua dừng vì đồ khác mô tả (X-05)**
 
 1. Chỉ áp dụng khi người mua đang kiểm tra đồ và chưa thanh toán đủ. Người đã trả đủ tiền trước khi nhận (5/32 người ở Q12) thì gửi báo cáo vi phạm.
 2. Người mua ghi lý do và gửi ảnh chỗ khác mô tả. Giao dịch chuyển sang "Đã hủy" với lý do "khác mô tả".
 3. Người bán nhận thông báo kèm lý do và được phản hồi. Phản hồi không khôi phục giao dịch.
-4. Nếu đã cọc, tình trạng cọc chưa rõ, hoặc người bán bác lý do, chợ mở một tranh chấp để người kiểm duyệt xem xét. Tranh chấp tách khỏi giao dịch.
+4. Sau khi hủy, chợ xử lý theo phản hồi của hai bên:
+
+| Tình huống | Xử lý |
+|---|---|
+| Người bán đồng ý lý do, và không có cọc hoặc hai bên xác nhận đã hoàn cọc | Kết thúc, không mở tranh chấp |
+| Thiếu xác nhận: người bán không phản hồi, tình trạng cọc chưa rõ, hoặc chưa ai xác nhận việc hoàn cọc | Người kiểm duyệt xác minh. Chỉ mở tranh chấp nếu lộ ra bất đồng |
+| Hai bên bất đồng về lý do hủy hoặc việc hoàn cọc | Mở tranh chấp |
+
+Với X-05, giao dịch đã hủy rồi nên xác minh và tranh chấp không đổi trạng thái của nó. Với X-04, giao dịch ở trạng thái "Chờ xác minh" cho đến khi người kiểm duyệt xử lý xong.
 
 **Mở bán lại sau khi hủy**
 
@@ -133,7 +143,7 @@ Chưa sửa vào REQ-v1. Chỉ sửa khi nhóm duyệt phần 4.
 | REQ-16 | Giao dịch đã chốt mua được hủy khi hai bên đồng ý, trừ các trường hợp ghi trong bảng quyết định về hủy (ND5). | X-04, X-05 |
 | REQ-17 | Sau khi nhận đồ, người mua đánh giá món đồ và người bán, tối đa một lần cho mỗi giao dịch. | X-08 |
 | REQ-24 | Chợ khóa tin khi giao dịch được chốt mua và giữ khóa cho đến khi tin đủ điều kiện mở bán lại. | X-01, X-05, ô 16–24 |
-| REQ-29 | Chợ ghi riêng các mốc nhận cọc, nhận đủ tiền và nhận đồ theo xác nhận của hai bên. | X-04 |
+| REQ-29 | Chợ ghi riêng tình trạng cọc, mốc nhận đủ tiền và mốc nhận đồ theo xác nhận của hai bên. | X-04 |
 | REQ-37 | Việc giữ chỗ chưa chốt mua tự kết thúc khi hết hạn. | X-03 |
 | REQ-42 | Người mua xem số liệu tổng hợp về các giao dịch trước của người bán. | X-07 |
 | REQ-45 | Người mua được kiểm tra món đồ trước khi thanh toán đủ. | X-06 |
@@ -143,7 +153,7 @@ Hạn giữ chỗ và hạn trả lời đề nghị hủy chưa có con số. P
 ## 7. Câu hỏi cho B và C
 
 1. **X-01:** đồng ý người bán xác nhận thì mới tính là chốt mua không? C cần câu trả lời này trước khi viết kịch bản.
-2. **X-04:** bên kia im lặng quá hạn và chắc chắn chưa cọc thì giao dịch tự hủy. Quy tắc này khác với ý P01 là phải hai bên đồng ý (PV-07).
+2. **X-04:** bên kia im lặng quá hạn và hai bên đã xác nhận chưa cọc thì giao dịch tự hủy. Quy tắc này khác với ý P01 là phải hai bên đồng ý (PV-07).
 3. **X-05:** đồ khác mô tả thì người mua được dừng ngay không?
 
 ## 8. Số liệu khảo sát đã dùng
