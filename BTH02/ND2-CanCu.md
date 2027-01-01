@@ -52,6 +52,23 @@ Chưa có kịch bản để ghi mã bước. Các mô tả dưới đây là đ
 | R-11 · Trường không phản hồi | Yêu cầu trường xác minh tư cách. Nếu nằm ngoài kịch bản, ghi rõ phụ thuộc triển khai. | Chờ C |
 | R-01 · Hai lượt chốt đồng thời | Người bán xác nhận đề nghị mua và chợ khóa tin theo đề xuất X-01 | Chờ C |
 
+## Thử công thức Exposure trước buổi 1
+
+**Chưa chốt ND2.** Codex đặt số thử cho 24 kết cục ở Exposure!6:29. BTH01 chỉ giúp nhận diện tình huống. Chưa có dữ liệu theo tuần để xác định L hay thang thiệt hại được nhóm duyệt để xác định S. Độ bất định cao, kể cả thứ tự sáu mã. Cột I dẫn căn cứ định tính, J nêu giả định khiến kết cục dễ hoặc khó xảy ra hơn, K giải thích mức thiệt hại. Các giả định chỉ giải thích thứ tự tương đối, chưa đủ để suy ra trị số chính xác.
+
+Với mỗi mã trong một tuần thử nghiệm, xét sự cố đầu tiên và chỉ tính kết cục nặng nhất của sự cố đó. Hai dòng liền nhau loại trừ nhau. Mỗi L là xác suất tuyệt đối trong tuần. Phần còn lại là xác suất không ghi nhận hai kết cục này. P bằng tổng hai L, tối đa 1. Lưới dùng P và S lớn nhất của cặp. Exposure cộng hai tích L × S. Ví dụ R-01 có 0,20 × 6 + 0,12 × 9 = 2,28.
+
+| Hạng thử | Mã | Exposure thử | Biện pháp tạm trong LOG-02 |
+|---|---|---|---|
+| 1 | R-03 | 2,40 | CM-01 nhắc phản hồi, CM-02 chuyển ca quá hạn có cọc hoặc chưa rõ |
+| 2 | R-01 | 2,28 | CM-03 kiểm tra và khóa tin trong một giao dịch, CM-04 chặn xác nhận giao lần hai |
+| 3 | R-05 | 1,95 | CM-05 công khai lỗi, CM-06 dừng nhận và báo sai mô tả |
+| 4 | R-09 | 1,70 | Chờ nhóm |
+| 5 | R-02 | 1,60 | Chờ nhóm |
+| 6 | R-11 | 1,50 | Chờ nhóm |
+
+B rà từng cặp, thay số thử, ghi người ước lượng ở H, cập nhật căn cứ và ghi người duyệt cùng ngày duyệt tại L:M. Không sắp xếp riêng Exposure. Nếu đổi quy ước sự kiện, sửa cách tính P và chú thích Lưới. LOG-02 ghi hạng tạm ở F15:F26 và gắn CM cố định theo mã R ở dòng 27–32. Nếu Ưu tiên đổi thứ tự, đối chiếu lại mã trước khi nhập chi phí ND3. Chờ C cung cấp kịch bản và cây để B kiểm tra tầng, cổng AND/OR, tập cắt và điểm hỏng đơn. Hai cây hiện có là bản nháp. Chờ nhóm duyệt và A kiểm tra ND2.
+
 ## Câu hỏi còn mở cho B
 
 Chưa liên hệ và chưa có câu trả lời bổ sung. Khi nhận phản hồi, ghi ngày, người trả lời, nguồn đối chiếu và nội dung cho từng mã.
