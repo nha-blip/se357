@@ -1,0 +1,123 @@
+# BTH02 – ND1: Xung đột giữa các yêu cầu
+
+A đã đồng ý các cách giải quyết ngày 01/01/2027, chờ B và C duyệt. Yêu cầu lấy từ [REQ-v1](REQ-v1.md), thuật ngữ theo [bảng thuật ngữ v2](ThuatNgu-v2.md). Khi B tạo xong bảng tính LOG-02 thì chép phần 3 và phần 4 vào đó.
+
+**Kết quả:** 15 yêu cầu, 105 cặp, tìm được **9 xung đột**: 1 mạnh, 6 yếu, 2 thuật ngữ. X-09 đã giải quyết. Tám xung đột còn lại mới có cách giải quyết đề xuất.
+
+## 1. Ma trận tương tác
+
+Ký hiệu: **×** xung đột, **+** hỗ trợ, **–** không liên quan, **?** chưa rõ khi xét lần đầu, đã trả lời ở phần 2. Chỉ điền nửa trên đường chéo.
+
+| REQ | 13 | 15 | 16 | 17 | 20 | 22 | 24 | 32 | 35 | 37 | 41 | 42 | 45 | 56 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **12** | – | – | **×** | – | – | – | **×** | – | **×** | + | – | – | – | – |
+| **13** |  | – | + | – | – | – | + | – | – | ? | – | – | – | – |
+| **15** |  |  | + | – | – | – | – | – | – | – | – | – | – | – |
+| **16** |  |  |  | – | – | – | ? | – | – | **×** | – | – | **×** | ? |
+| **17** |  |  |  |  | – | – | – | – | – | – | **×** | ? | – | – |
+| **20** |  |  |  |  |  | **×** | – | – | – | – | – | – | – | – |
+| **22** |  |  |  |  |  |  | – | – | – | – | – | – | – | + |
+| **24** |  |  |  |  |  |  |  | – | ? | ? | – | – | – | – |
+| **32** |  |  |  |  |  |  |  |  | – | – | – | **×** | – | – |
+| **35** |  |  |  |  |  |  |  |  |  | + | – | – | – | ? |
+| **37** |  |  |  |  |  |  |  |  |  |  | – | – | – | – |
+| **41** |  |  |  |  |  |  |  |  |  |  |  | + | – | – |
+| **42** |  |  |  |  |  |  |  |  |  |  |  |  | – | – |
+| **45** |  |  |  |  |  |  |  |  |  |  |  |  |  | **×** |
+
+Số ô: 9 ô ×, 7 ô +, 7 ô ?, 82 ô –.
+
+| REQ | Nội dung rút gọn | REQ | Nội dung rút gọn | REQ | Nội dung rút gọn |
+|---|---|---|---|---|---|
+| 12 | Người bán chọn người mua | 20 | Duyệt trước khi công khai | 37 | Giữ chỗ tự hết hạn |
+| 13 | Nhận biết lúc chốt mua | 22 | Chuyển tin đáng ngờ cho người duyệt | 41 | Xem đánh giá người bán |
+| 15 | Chuyển đề nghị hủy, báo kết quả | 24 | Khóa tin khi có người chốt đầu tiên | 42 | Xem lịch sử người bán |
+| 16 | Hủy khi hai bên đồng ý | 32 | Không lộ thông tin liên hệ | 45 | Kiểm tra đồ trước khi trả tiền |
+| 17 | Đánh giá món đồ | 35 | Giữ chỗ có hạn | 56 | Công khai yêu cầu đặt cọc |
+
+**Các ô hỗ trợ (+)**
+
+| Cặp | Vì sao |
+|---|---|
+| REQ-12, REQ-37 | Hết hạn giữ chỗ thì người bán được chọn người khác. |
+| REQ-13, REQ-16 | Biết đã chốt mua thì mới biết việc hủy cần hai bên đồng ý. |
+| REQ-13, REQ-24 | Biết lúc chốt mua thì mới khóa tin đúng lúc. |
+| REQ-15, REQ-16 | Đề nghị hủy là bước đầu để hai bên đồng ý. |
+| REQ-22, REQ-56 | Yêu cầu cọc là một dấu hiệu cần xét kỹ (PVB-05). |
+| REQ-35, REQ-37 | Hạn giữ chỗ chỉ có tác dụng khi hết hạn thì tự kết thúc. |
+| REQ-41, REQ-42 | Cùng giúp người mua xét uy tín người bán. |
+
+## 2. Trả lời các ô chưa rõ (?)
+
+| Cặp | Câu hỏi | Kết luận |
+|---|---|---|
+| REQ-13, REQ-37 | Đã chốt mua thì hạn giữ chỗ còn hiệu lực không? | Không. Xử lý cùng X-03. |
+| REQ-16, REQ-24 | Hủy xong thì tin đã khóa có mở lại không? | Có. Chưa REQ nào nói điều này, cần bổ sung vào REQ-24 khi lập REQ-v2. |
+| REQ-16, REQ-56 | Hủy khi đã cọc thì tiền cọc xử lý thế nào? | Chợ không giữ tiền (REQ-21) và P02 không thể buộc hoàn tiền (PVB-06). Không phải xung đột giữa hai REQ mà là rủi ro, chuyển cho B ở ND2. |
+| REQ-17, REQ-42 | Đánh giá có nằm trong lịch sử giao dịch không? | Không. Tách thành hai khái niệm trong thuật ngữ v2. Hai yêu cầu không xung đột. |
+| REQ-24, REQ-35 | Khóa tin và giữ chỗ có phải là một không? | Không. Giữ chỗ diễn ra trước khi chốt mua, khóa tin diễn ra sau. Hai yêu cầu không xung đột. |
+| REQ-24, REQ-37 | Hết hạn giữ chỗ có mở khóa tin không? | Không. Tin chỉ khóa khi đã chốt mua, lúc đó hạn giữ chỗ không còn áp dụng. Xử lý cùng X-03. |
+| REQ-35, REQ-56 | Giữ chỗ có bắt buộc đặt cọc không? | Không. Cả ba người làm card sort đều tách giữ chỗ với đặt cọc. Hai yêu cầu không xung đột. |
+
+## 3. Bảng xung đột
+
+| Mã | Loại | Mô tả | REQ liên quan | Điều kiện biên | Bằng chứng |
+|---|---|---|---|---|---|
+| X-01 | **Mạnh**, giữa người bán và người mua | Ai quyết định người được mua? REQ-12 để người bán tự chọn. REQ-24 dành quyền mua cho người chốt đầu tiên, tức là thứ tự quyết định thay người bán. Hai quy tắc này không thể cùng áp dụng cho một món đồ. | REQ-12, REQ-24 | Không có | PV-05, QD-04. Q10: trong 27 người từng đăng bán, 10 người muốn tự chọn, còn 24 người chưa đăng bán chỉ có 2 (LOG-01) |
+| X-02 | Yếu, giữa người bán và người mua | Người bán đang giữ chỗ cho một người nhưng vẫn có quyền chọn người khác. | REQ-12, REQ-35 | Trong hạn giữ chỗ có người khác trả giá cao hơn hoặc đến lấy sớm hơn | PVC-06: người bán bán cho người đến lấy sớm hơn dù đã hẹn với P03 |
+| X-03 | Yếu | Hủy cần hai bên đồng ý, còn giữ chỗ thì tự kết thúc mà không cần ai đồng ý. | REQ-16, REQ-37 | Hạn giữ chỗ hết sau khi hai bên đã chốt mua | PV-07, PVC-08, PVC-10 (LOG-15) |
+| X-04 | Yếu | Người bán muốn chọn người mua khác nhưng giao dịch cũ chưa hủy được vì thiếu sự đồng ý. | REQ-12, REQ-16 | Đã chốt mua, một bên đề nghị hủy mà bên kia im lặng hoặc từ chối | PVB-08, PVC-08. Q15: 12/19 người từng đề nghị hủy bị từ chối (BTH01/LOG-02) |
+| X-05 | Yếu, giữa người bán và người mua | Người mua được kiểm tra đồ trước khi trả tiền, nhưng muốn thôi mua thì vẫn phải chờ người bán đồng ý. | REQ-16, REQ-45 | Khi kiểm tra thấy đồ khác mô tả | PVC-07. Q20: 17 người ngại đồ không như mô tả hoặc có lỗi |
+| X-06 | Yếu, giữa người bán và người mua | Người mua muốn xem đồ rồi mới trả tiền, còn người bán có thể đòi cọc trước. Riêng việc công khai yêu cầu cọc không gây xung đột. | REQ-45, REQ-56 | Người bán bắt buộc cọc trước khi cho xem đồ, và "trả tiền" được hiểu gồm cả tiền cọc | PVB-04, PVC-07. Q18: trong 23 người đã liên hệ người bán, 13 người gặp đề nghị đặt cọc, 5 người trong số đó đã đặt (LOG-09) |
+| X-07 | Yếu, giữa người bán và người mua | Người mua muốn xem lịch sử giao dịch của người bán, nhưng lịch sử có thể làm lộ thông tin cá nhân. | REQ-32, REQ-42 | Lịch sử hiển thị tên người mua cũ, thông tin liên hệ hoặc nơi hẹn | PVC-05, PVC-10, S10 Điều 3 (LOG-16) |
+| X-08 | Thuật ngữ, cùng tên khác nghĩa | "Đánh giá" ở REQ-17 là về món đồ, ở REQ-41 là về người bán. | REQ-17, REQ-41 | – | PV-08, PVC-09, card sort thẻ 18 (LOG-11) |
+| X-09 | Thuật ngữ, cùng tên khác nghĩa | "Duyệt" ở REQ-20 có thể hiểu là người duyệt từng tin, ở REQ-22 thì máy kiểm tra trước. | REQ-20, REQ-22 | – | PV-10, QD-02, PV-BS-02 (LOG-04) |
+
+**Vì sao X-01 là mạnh.** Nguồn S01 (mục 6) ghi về QD-04: "ưu tiên lượt chốt hợp lệ đầu tiên của ứng dụng thay cho quyền chọn người mua sau chốt". Nếu người mua tự chốt được theo giá rao thì người bán không còn quyền chọn, ngay cả khi không có tình huống đặc biệt nào. X-01 chỉ hết xung đột sau khi nhóm sửa nghĩa của "chốt mua", tức là sửa yêu cầu.
+
+## 4. Cách giải quyết
+
+| Mã | Cách giải quyết | Quyết định đề xuất | Lý do | Trạng thái | Phụ trách |
+|---|---|---|---|---|---|
+| X-01 | Phương án thứ ba | Người mua gửi đề nghị mua, người bán chọn và xác nhận. Lúc người bán xác nhận mới là chốt mua, và tin khóa ngay lúc đó. | Người bán vẫn tự chọn. Người được chọn có quyền mua chắc chắn. Trạng thái tin chính xác hơn (REQ-54). | A đồng ý, chờ B và C | A |
+| X-02 | Tách theo thời gian | Người bán tự chọn khi chưa giữ chỗ cho ai. Trong hạn giữ chỗ, không giữ chỗ hoặc chốt mua với người khác. | Tránh cho người mua đi lại vô ích như P03. Giảm thiệt hại (MT-04). Người bán chỉ phải chờ đến hết hạn. | A đồng ý, chờ B và C | A |
+| X-03 | Tách theo thời gian | Hạn giữ chỗ chỉ áp dụng trước khi chốt mua. Chốt mua rồi thì chỉ kết thúc bằng hoàn tất hoặc hủy. | Hai quy tắc không còn áp dụng cùng lúc. Cả hai bên đều biết giao dịch đang ở bước nào (REQ-54). | A đồng ý, chờ B và C | A |
+| X-04 | Tách theo ngữ cảnh | Đề nghị hủy có hạn trả lời. Hết hạn mà bên kia im lặng: chưa cọc thì giao dịch tự hủy, đã cọc thì chuyển người kiểm duyệt. Bên kia từ chối thì giao dịch giữ nguyên và có thể gửi báo cáo vi phạm. | Giúp bán kịp lúc (MT-01), vẫn bảo vệ người đã cọc. Giống cách làm P02 mô tả ở PVB-08. | A đồng ý, chờ B và C | A |
+| X-05 | Tách theo ngữ cảnh | Nếu kiểm tra thấy đồ khác mô tả, người mua được dừng giao dịch mà không cần người bán đồng ý, nhưng phải ghi lý do. | Giảm thiệt hại cho người mua (MT-04). Lý do được ghi lại để xử lý khi có tranh chấp. | A đồng ý, chờ B và C | A |
+| X-06 | Thương lượng, làm rõ từ ngữ | "Trả tiền" ở REQ-45 là thanh toán đủ, không gồm tiền cọc. Yêu cầu cọc phải ghi trên tin để người mua biết trước khi liên hệ. | Người bán vẫn được đòi cọc, người mua được chọn tin không đòi cọc. Rủi ro mất cọc chưa hết, chuyển sang ND2. | A đồng ý, chờ B và C. Nên hỏi lại P03 | A |
+| X-07 | Phương án thứ ba | Lịch sử chỉ hiện số liệu tổng hợp: số giao dịch hoàn tất, số giao dịch bị hủy và thời gian tham gia. Không hiện người mua cũ, thông tin liên hệ hay nơi hẹn. | Giữ được yêu cầu riêng tư (REQ-32) mà người mua vẫn có căn cứ xét uy tín. | A đồng ý, chờ B và C | A |
+| X-08 | Mục từ chuẩn | Tách thành "Đánh giá món đồ" (18) và "Đánh giá người bán" (27). Sau khi nhận đồ, người mua đánh giá cả hai trong một lần. | Một tên cho một khái niệm. REQ-41 có dữ liệu để hiển thị. | A đồng ý, chờ B và C | A |
+| X-09 | Mục từ chuẩn | Tách thành "Kiểm tra tự động" (26) và "Kiểm duyệt" (22). "Duyệt" gồm cả hai. | P01 chấp nhận máy kiểm tra trước. Chỉ tin đáng ngờ mới phải chờ người, nên giảm thời gian chờ (REQ-53). | Đã giải quyết | A |
+
+## 5. Yêu cầu cần sửa khi lập REQ-v2
+
+Chưa sửa vào REQ-v1. Chỉ sửa khi nhóm duyệt phần 4.
+
+| REQ | Nội dung đề xuất | Từ |
+|---|---|---|
+| REQ-12 | Khi nhiều người đề nghị mua, người bán tự chọn người mua, trừ khi món đồ đang được giữ chỗ. | X-01, X-02 |
+| REQ-13 | Giao dịch được chốt mua khi người bán xác nhận đề nghị mua, và cả hai bên được báo ngay lúc đó. | X-01 |
+| REQ-16 | Giao dịch đã chốt mua được hủy khi hai bên đồng ý, trừ các trường hợp ghi trong bảng quyết định về hủy (ND5). | X-04, X-05 |
+| REQ-17 | Sau khi nhận đồ, người mua đánh giá món đồ và người bán, tối đa một lần cho mỗi giao dịch. | X-08 |
+| REQ-24 | Chợ khóa tin khi giao dịch được chốt mua và mở lại tin khi giao dịch bị hủy. | X-01, ô 16–24 |
+| REQ-37 | Việc giữ chỗ chưa chốt mua tự kết thúc khi hết hạn. | X-03 |
+| REQ-42 | Người mua xem số liệu tổng hợp về các giao dịch trước của người bán. | X-07 |
+| REQ-45 | Người mua được kiểm tra món đồ trước khi thanh toán đủ. | X-06 |
+
+Hạn giữ chỗ và hạn trả lời đề nghị hủy chưa có con số. Khi viết ND5 có thể dựa vào ước lượng của P02 (PVB-08): chưa cọc chờ 2–6 giờ, vắng hẹn chờ 15–30 phút, đã cọc thì liên hệ lại trong 24 giờ.
+
+## 6. Câu hỏi cho B và C
+
+1. **X-01:** đồng ý người bán xác nhận thì mới tính là chốt mua không? C cần câu trả lời này trước khi viết kịch bản.
+2. **X-04:** bên kia im lặng quá hạn và chưa cọc thì giao dịch tự hủy. Quy tắc này khác với ý P01 là phải hai bên đồng ý (PV-07).
+3. **X-05:** đồ khác mô tả thì người mua được dừng ngay không?
+
+## 7. Tự kiểm theo đề
+
+- [x] Ma trận 12–15 REQ, chỉ điền nửa trên
+- [x] Mọi ô ? đều có kết luận
+- [x] Ít nhất 6 xung đột, có đủ loại thuật ngữ, giữa hai nhóm bên liên quan, yếu và mạnh
+- [x] Mỗi xung đột có loại, REQ liên quan, cách giải quyết và lý do
+- [x] Xung đột yếu có điều kiện biên
+- [x] Xung đột thuật ngữ có mục từ trong bảng thuật ngữ v2
+- [ ] B và C duyệt cách giải quyết
