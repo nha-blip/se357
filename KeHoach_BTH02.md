@@ -6,15 +6,25 @@
 
 **Kiểm tra chéo:** A kiểm tra bài của B, B kiểm tra bài của C, C kiểm tra bài của A. Buổi báo cáo có hỏi đáp nên cả ba đều phải giải thích được toàn bài.
 
+**Quy mô nhóm:** đề ghi nhóm 4–5 người. Nhóm đang chia cho 3 người và **chưa ghi nhận việc giảng viên đồng ý**. Cần hỏi trước buổi 1, rồi ghi ngày và nội dung trả lời vào đây.
+
+**Luân phiên vai:** đề yêu cầu đổi vai mỗi buổi. Mảng việc chuyên môn giữ nguyên, ba vai dưới đây đổi theo buổi.
+
+| Vai | Buổi 1 | Buổi 2 | Buổi 3 |
+|---|---|---|---|
+| Điều phối, giữ thời gian và mốc | A | B | C |
+| Ghi biên bản và quyết định vào LOG-02 | B | C | A |
+| Kiểm tra sản phẩm theo mục Tự kiểm của đề | C | A | B |
+
 | | A · Yêu cầu | B · Rủi ro và dữ liệu | C · Kịch bản và hành vi |
 |---|---|---|---|
 | Trước buổi 1 | Rút gọn REQ, bổ sung loại và yêu cầu phi chức năng | Tạo bảng tính, hỏi P02 và thành viên phụ trách form | Viết 3 kịch bản |
 | Buổi 1 | ND1: xung đột, thuật ngữ v2 | ND2: bảng rủi ro, lưới, Exposure | ND2: cây rủi ro, tập cắt |
 | Buổi 2 | ND4: AHP, REQ-v2. ND5 | ND3: RRL, DDP. Bắt đầu ER | ND4: so sánh 3 phương án. Bắt đầu event trace |
-| Buổi 3 | ND7: use case | ND6: ngữ cảnh, vấn đề, ER. ND7: DFD | ND8: event trace, activity. ND9: máy trạng thái |
-| Điểm phụ trách (ước tính) | 26,5 | 26 | 27,5 |
+| Buổi 3 | ND6: ngữ cảnh. ND7: use case | ND6: vấn đề, ER. ND7: DFD | ND8: event trace, activity. ND9: máy trạng thái |
+| Điểm phụ trách (ước tính) | 29,5 | 23 | 27,5 |
 
-20 điểm còn lại là phần chung: ND10 (12 điểm), báo cáo và đóng góp cá nhân (8 điểm). Đề chỉ cho điểm theo từng ND, nên điểm của ND2, ND4, ND7 được chia đôi để ước tính.
+20 điểm còn lại là phần chung: ND10 (12 điểm), báo cáo và đóng góp cá nhân (8 điểm). Đề chỉ cho điểm theo từng ND, nên điểm của ND2, ND4, ND7 được chia đôi để ước tính, riêng ND6 tính 3 điểm cho sơ đồ ngữ cảnh và 7 điểm cho sơ đồ vấn đề và ER.
 
 ## 1. Chốt trước khi chia việc
 
@@ -30,8 +40,8 @@ Cả nhóm dùng **một chức năng lõi cho mọi sơ đồ: giữ chỗ, ch�
 |---|---|---|---|
 | **Ba kịch bản** (chính, bất thường, phản). BTH01 đã bỏ Bài 5 nên chưa có. | ND2 cần 3 WHAT-IF. ND8 và ND9 cần kịch bản chính và ngoại lệ. | C | Mỗi kịch bản đánh số bước, ghi ai làm gì, hệ thống phản hồi gì, kèm mã nguồn |
 | **Yêu cầu phi chức năng.** Trong 52 REQ chỉ có 5 mục loại này: REQ-01, 02, 26, 27 là mục tiêu kinh doanh, chỉ REQ-32 ở mức hệ thống. | ND5 cần ít nhất 3, có số đo. ND1 và ND4 dùng chúng để giải thích lựa chọn. | A | Thêm ít nhất 2 mục, có nguồn |
-| **Loại "ràng buộc" và "giả định".** BTH01 chưa phân loại này. | Đề yêu cầu ghi loại cho từng REQ. RD có mục riêng. | A | Mọi REQ có loại. Gợi ý: REQ-21 là ràng buộc, việc trường cho xác minh sinh viên (REQ-40) là giả định |
-| **Cách P02 đếm số liệu (4.3):** 7 ngày nào, biết 6/40 ca hủy và 4/32 ca vắng hẹn từ đâu. | Hai tỷ lệ này là số liệu đầu vào cho Exposure. Số không nguồn bị trừ 5 điểm. | B | Bổ sung vào 4.3. Nếu P02 không trả lời được thì bỏ hai tỷ lệ |
+| **Loại "ràng buộc" và "giả định".** BTH01 chưa phân loại này. | Đề yêu cầu ghi loại cho từng REQ. RD có mục riêng. | A | Mọi REQ có loại. REQ-21 và REQ-45 là ràng buộc, việc trường cho phép xác minh sinh viên (REQ-55) là giả định |
+| **Cách P02 đếm số liệu (4.3):** 7 ngày nào, biết 6/40 ca hủy và 4/32 ca vắng hẹn từ đâu. | Hai tỷ lệ này có thể làm căn cứ ước lượng cho Exposure. P02 từng nói nhóm không thống kê được số giao dịch thành công (PVB-07). Số không nguồn bị trừ 5 điểm. | B | Bổ sung vào 4.3, ghi rõ đơn vị quan sát và mẫu số. Nếu P02 không trả lời được thì bỏ hai tỷ lệ |
 | **Kênh và ngày phát phiếu (4.2),** số người từ chối hoặc bỏ dở nếu biết. | Ghi hạn chế khi dùng số khảo sát. | B hỏi thành viên phụ trách form | Bổ sung 4.2 và sửa câu "Chưa rõ kênh phát" ở 4.4 |
 
 Không làm lại storyboard, Kano và nguyên mẫu. Nếu BTH01 chưa nộp thì sửa bài và xuất lại PDF. Nếu đã nộp thì ghi các bổ sung này vào BTH02.
@@ -76,8 +86,9 @@ Không làm lại storyboard, Kano và nguyên mẫu. Nếu BTH01 chưa nộp th
 
 ### Buổi 3: sơ đồ
 
+- [ ] **A · ND6:** Cập nhật sơ đồ ngữ cảnh từ BTH01, giải thích điểm thay đổi.
 - [ ] **A · ND7:** 6–10 use case có include và extend, bảng truy xuất use case với REQ. Hoàn tất ND5 nếu còn.
-- [ ] **B · ND6:** Ngữ cảnh (so với sơ đồ BTH01), vấn đề, ER.
+- [ ] **B · ND6:** Sơ đồ vấn đề và ER.
 - [ ] **B · ND7:** DFD mức 0 và mức 1, kèm quy tắc biến đổi.
 - [ ] **C · ND8:** Event trace chính và ngoại lệ, activity có swimlane và fork/join, đoạn so sánh.
 - [ ] **C · ND9:** Máy trạng thái Giao dịch, ít nhất 6 trạng thái và 3 guard, các vết, bảng kiểm guard.
@@ -88,7 +99,7 @@ Không làm lại storyboard, Kano và nguyên mẫu. Nếu BTH01 chưa nộp th
 
 | Ngày | A | B | C |
 |---|---|---|---|
-| 1–2 | Hoàn tất ND5 và use case | Hoàn tất ND6 và DFD | Hoàn tất ND8 và ND9 |
+| 1–2 | Hoàn tất ND5, sơ đồ ngữ cảnh và use case | Hoàn tất sơ đồ vấn đề, ER và DFD | Hoàn tất ND8 và ND9 |
 | 3 | Kiểm tra DFD với ER, use case với REQ | Kiểm tra event trace và máy trạng thái với ER | Kiểm tra use case và REQ với kịch bản |
 | 4–5 | Ghép RD mục 1 và 2, bảng truy xuất | Ghép phụ lục: LOG-02, DDP, AHP | Ghép RD mục 3, lập bảng kiểm nhất quán |
 | 6 | Sửa lỗi nhất quán ở phần mình, ghi trước và sau | Sửa lỗi nhất quán ở phần mình, viết nhận xét khoảng 150 từ | Sửa lỗi nhất quán ở phần mình, làm slide tối đa 8 trang |
@@ -102,18 +113,30 @@ Cả nhóm phải ghi được ít nhất 3 lỗi nhất quán thật. Mỗi ng�
 
 | Dùng cho | Gợi ý | Nguồn |
 |---|---|---|
-| Xung đột mạnh | REQ-20 (duyệt mọi tin trước) với REQ-22 (chỉ chuyển tin đáng ngờ cho người duyệt) | LOG-04 |
+| Xung đột mạnh | **Chưa có cặp nào đủ căn cứ.** REQ-20 với REQ-22 chỉ là xung đột mạnh nếu REQ-20 bắt buộc người duyệt từng tin. A tìm tiếp khi lập ma trận ở ND1. | LOG-04 |
 | Xung đột yếu | REQ-12 (người bán chọn người mua) với REQ-24 (khóa tin cho người chốt đầu tiên). Điều kiện biên: có người trả giá cao hơn sau khi đã chốt. | LOG-01 |
 | Xung đột yếu | REQ-16 (hủy khi hai bên đồng ý) với REQ-37 (giữ chỗ tự hết hạn). Điều kiện biên: hết hạn khi đã chốt hoặc đã cọc. | LOG-15 |
 | Xung đột thuật ngữ | "Đánh giá" món đồ (REQ-17) và "đánh giá" người bán (REQ-41) | LOG-11 |
-| Hai nhóm bên liên quan | Người bán muốn nhận cọc, người mua muốn kiểm tra trước khi trả tiền (REQ-45) | LOG-09 |
+| Hai nhóm bên liên quan | Người bán bắt buộc cọc trước khi cho xem đồ, người mua muốn kiểm tra trước khi trả tiền (REQ-45). Cần làm rõ "trả tiền" có gồm tiền cọc không. | LOG-09 |
 | Hai nhóm bên liên quan | Xem lịch sử người bán (REQ-42) với bảo vệ thông tin cá nhân (REQ-32) | LOG-16 |
 | Gốc cây rủi ro | Người mua đã chốt nhưng đến nơi không nhận được đồ | PVC-06, PVC-08 |
-| Số liệu cho rủi ro | Đồ đã có người nhận 7/32 (Q4), bị từ chối hủy 12/19 (Q15), giao qua người khác 8/51 (Q17). Thêm hủy 6/40 và vắng hẹn 4/32 nếu P02 giải thích được. | 4.3, 4.4 |
-| Ba phương án ở ND4 | Duyệt trước mọi tin, chỉ duyệt trước tin đáng ngờ, duyệt sau khi có phản ánh | LOG-04, VX2 |
+| Số liệu cho rủi ro | Xem bảng mẫu số bên dưới | 4.3, 4.4 |
+| Ba phương án ở ND4 | Người duyệt từng tin trước khi đăng. Kiểm tra tự động, chỉ tin đáng ngờ mới chuyển cho người duyệt. Đăng ngay, xét lại khi có phản ánh. | LOG-04, VX2 |
 | Bảng quyết định | Xử lý đề nghị hủy theo 3 điều kiện: đã cọc, đã hết hạn giữ chỗ, bên kia đồng ý | LOG-02, LOG-15 |
 | Chuyên biệt hóa trong ER | Tin đăng gồm tin bán, tin đổi, tin tặng | REQ-30, thuật ngữ 04 |
 | Trạng thái của Giao dịch | Đang thương lượng, Đang giữ chỗ, Đã chốt, Đã thanh toán, Chờ trả lời hủy, Hoàn tất, Đã hủy, Hết hạn | Thuật ngữ 10, 11, 13, 23, 24 |
+
+**Mẫu số của các số liệu dùng cho rủi ro**
+
+| Số liệu | Đơn vị và mẫu số | Không được dùng như |
+|---|---|---|
+| 7/32 (Q4) | Người từng tìm đồ. 7 người chọn "đồ đã có người nhận" là khó khăn lớn nhất ở lần tìm gần nhất. | Xác suất một giao dịch đã chốt bị giao hụt |
+| 12/19 (Q15) | Người từng đề nghị hủy. 12 người bị bên kia từ chối ở lần gần nhất. | Tỷ lệ giao dịch bị hủy |
+| 8/43 (Q17) | Người từng giao nhận. 8 người giao hoặc nhận qua người giao hộ ở lần gần nhất. BTH01 ghi 8/51 vì tính cả 8 người chưa giao nhận. | Tỷ lệ giao nhầm người |
+| 6/40 (SL-11) | Giao dịch đã chốt. 6 giao dịch bị hủy. Chưa rõ cách P02 ghi nhận. | Số liệu của toàn trường |
+| 4/32 (SL-12) | Cuộc hẹn. 4 cuộc có bên vắng. Chưa rõ cách P02 ghi nhận. | Số liệu của toàn trường |
+
+Nếu không có dữ liệu đếm theo giao dịch, ghi Likelihood là **xác suất ước lượng**, kèm tên người ước lượng và căn cứ. Không chép thẳng tỷ lệ khảo sát vào cột Likelihood.
 
 Severity, Impact, Reduction và chi phí phần lớn là nhóm tự ước lượng. Ghi rõ ai ước lượng và dựa vào đâu ngay bên cạnh con số.
 
