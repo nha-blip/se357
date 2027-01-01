@@ -47,7 +47,7 @@ Không làm lại storyboard, Kano và nguyên mẫu. Nếu BTH01 chưa nộp th
 - [ ] **C:** Viết ba kịch bản.
   - Chính: tìm đồ, nhắn tin, giữ chỗ, chốt mua, hẹn, xem đồ, thanh toán, xác nhận đã nhận.
   - Bất thường: một bên không đến hoặc im lặng đến khi hết hạn giữ chỗ (PVC-08, PVB-08).
-  - Phản: người bán đã chốt với người này rồi bán cho người khác (PVC-08).
+  - Phản: người bán đã chốt với người này rồi bán cho người khác (PVC-06, PVC-08).
 - [ ] **B:** Tạo bảng tính LOG-02 đủ 7 cột theo đề và các trang cho ND1–ND4. Hỏi P02 cách đếm số liệu, hỏi thành viên phụ trách form về kênh và ngày phát phiếu.
 - [ ] **Chung:** Đọc chéo và chốt danh sách REQ, kịch bản.
 
@@ -108,7 +108,7 @@ Cả nhóm phải ghi được ít nhất 3 lỗi nhất quán thật. Mỗi ng�
 | Xung đột thuật ngữ | "Đánh giá" món đồ (REQ-17) và "đánh giá" người bán (REQ-41) | LOG-11 |
 | Hai nhóm bên liên quan | Người bán muốn nhận cọc, người mua muốn kiểm tra trước khi trả tiền (REQ-45) | LOG-09 |
 | Hai nhóm bên liên quan | Xem lịch sử người bán (REQ-42) với bảo vệ thông tin cá nhân (REQ-32) | LOG-16 |
-| Gốc cây rủi ro | Người mua đã chốt nhưng đến nơi không nhận được đồ | PVC-08 |
+| Gốc cây rủi ro | Người mua đã chốt nhưng đến nơi không nhận được đồ | PVC-06, PVC-08 |
 | Số liệu cho rủi ro | Đồ đã có người nhận 7/32 (Q4), bị từ chối hủy 12/19 (Q15), giao qua người khác 8/51 (Q17). Thêm hủy 6/40 và vắng hẹn 4/32 nếu P02 giải thích được. | 4.3, 4.4 |
 | Ba phương án ở ND4 | Duyệt trước mọi tin, chỉ duyệt trước tin đáng ngờ, duyệt sau khi có phản ánh | LOG-04, VX2 |
 | Bảng quyết định | Xử lý đề nghị hủy theo 3 điều kiện: đã cọc, đã hết hạn giữ chỗ, bên kia đồng ý | LOG-02, LOG-15 |
