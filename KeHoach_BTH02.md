@@ -113,8 +113,8 @@ Cả nhóm phải ghi được ít nhất 3 lỗi nhất quán thật. Mỗi ng�
 
 | Dùng cho | Gợi ý | Nguồn |
 |---|---|---|
-| Xung đột mạnh | **Chưa có cặp nào đủ căn cứ.** REQ-20 và REQ-22 không mâu thuẫn, vì P01 chấp nhận máy kiểm tra trước (PV-BS-02). A tìm cặp khác khi lập ma trận ở ND1. | LOG-04 |
-| Xung đột yếu | REQ-12 (người bán chọn người mua) với REQ-24 (khóa tin cho người chốt đầu tiên). Điều kiện biên: có người trả giá cao hơn sau khi đã chốt. | LOG-01 |
+| Xung đột mạnh | REQ-12 (người bán tự chọn) với REQ-24 hiểu theo S05 (người mua chốt đầu tiên, không cần người bán phê duyệt). Xem X-01 ở ND1. | LOG-01, S05 |
+| Xung đột yếu | REQ-12 (người bán chọn người mua) với REQ-35 (giữ chỗ). Điều kiện biên: trong hạn giữ chỗ có người trả cao hơn hoặc đến sớm hơn. | LOG-01 |
 | Xung đột yếu | REQ-16 (hủy khi hai bên đồng ý) với REQ-37 (giữ chỗ tự hết hạn). Điều kiện biên: hết hạn khi đã chốt hoặc đã cọc. | LOG-15 |
 | Xung đột thuật ngữ | "Đánh giá" món đồ (REQ-17) và "đánh giá" người bán (REQ-41) | LOG-11 |
 | Hai nhóm bên liên quan | Người bán bắt buộc cọc trước khi cho xem đồ, người mua muốn kiểm tra trước khi trả tiền (REQ-45). Cần làm rõ "trả tiền" có gồm tiền cọc không. | LOG-09 |
@@ -122,9 +122,9 @@ Cả nhóm phải ghi được ít nhất 3 lỗi nhất quán thật. Mỗi ng�
 | Gốc cây rủi ro | Người mua đã chốt nhưng đến nơi không nhận được đồ | PVC-06, PVC-08 |
 | Số liệu cho rủi ro | Xem bảng mẫu số bên dưới | 4.3, 4.4 |
 | Ba phương án ở ND4 | Người duyệt từng tin trước khi đăng. Kiểm tra tự động, chỉ tin đáng ngờ mới chuyển cho người duyệt. Đăng ngay, xét lại khi có phản ánh. | LOG-04, VX2 |
-| Bảng quyết định | Xử lý đề nghị hủy theo 3 điều kiện: đã cọc, đã hết hạn giữ chỗ, bên kia đồng ý | LOG-02, LOG-15 |
+| Bảng quyết định | Xử lý đề nghị hủy theo X-04 và X-05: đồ khác mô tả, bên kia đồng ý, đã hết hạn trả lời, hai bên đã xác nhận chưa cọc | BTH01/LOG-02, LOG-15 |
 | Chuyên biệt hóa trong ER | Tin đăng gồm tin bán, tin đổi, tin tặng | REQ-30, thuật ngữ 04 |
-| Trạng thái của Giao dịch | Đang thương lượng, Đang giữ chỗ, Đã chốt, Đã thanh toán, Chờ trả lời hủy, Hoàn tất, Đã hủy, Hết hạn | Thuật ngữ 10, 11, 13, 23, 24 |
+| Trạng thái của Giao dịch | Giao dịch bắt đầu từ lúc chốt mua: Đã chốt mua, Đã nhận tiền, Đã nhận đồ, Chờ trả lời hủy, Chờ xác minh, Hoàn tất, Đã hủy. Đề nghị mua và giữ chỗ là vòng đời riêng. | Thuật ngữ v2, mục 25 và 31 |
 
 **Mẫu số của các số liệu dùng cho rủi ro**
 
