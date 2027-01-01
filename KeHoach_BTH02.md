@@ -6,7 +6,7 @@
 
 **Kiểm tra chéo:** A kiểm tra bài của B, B kiểm tra bài của C, C kiểm tra bài của A. Buổi báo cáo có hỏi đáp nên cả ba đều phải giải thích được toàn bài.
 
-**Quy mô nhóm:** đề ghi nhóm 4–5 người. Nhóm đang chia cho 3 người và **chưa ghi nhận việc giảng viên đồng ý**. Cần hỏi trước buổi 1, rồi ghi ngày và nội dung trả lời vào đây.
+**Quy mô nhóm:** nhóm có 3 người. Đề ghi 4–5 người, nhưng giảng viên cho biết mỗi nhóm tối đa 4 người (A ghi lại ngày 01/01/2027).
 
 **Luân phiên vai:** đề yêu cầu đổi vai mỗi buổi. Mảng việc chuyên môn giữ nguyên, ba vai dưới đây đổi theo buổi.
 
@@ -113,7 +113,7 @@ Cả nhóm phải ghi được ít nhất 3 lỗi nhất quán thật. Mỗi ng�
 
 | Dùng cho | Gợi ý | Nguồn |
 |---|---|---|
-| Xung đột mạnh | **Chưa có cặp nào đủ căn cứ.** REQ-20 với REQ-22 chỉ là xung đột mạnh nếu REQ-20 bắt buộc người duyệt từng tin. A tìm tiếp khi lập ma trận ở ND1. | LOG-04 |
+| Xung đột mạnh | **Chưa có cặp nào đủ căn cứ.** REQ-20 và REQ-22 không mâu thuẫn, vì P01 chấp nhận máy kiểm tra trước (PV-BS-02). A tìm cặp khác khi lập ma trận ở ND1. | LOG-04 |
 | Xung đột yếu | REQ-12 (người bán chọn người mua) với REQ-24 (khóa tin cho người chốt đầu tiên). Điều kiện biên: có người trả giá cao hơn sau khi đã chốt. | LOG-01 |
 | Xung đột yếu | REQ-16 (hủy khi hai bên đồng ý) với REQ-37 (giữ chỗ tự hết hạn). Điều kiện biên: hết hạn khi đã chốt hoặc đã cọc. | LOG-15 |
 | Xung đột thuật ngữ | "Đánh giá" món đồ (REQ-17) và "đánh giá" người bán (REQ-41) | LOG-11 |

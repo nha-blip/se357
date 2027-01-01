@@ -1,6 +1,6 @@
 # BTH02 – Danh sách yêu cầu sạch (REQ-v1)
 
-Bản nháp của A, đã sửa theo góp ý của B, chờ B và C duyệt. Danh sách rút từ 52 yêu cầu của BTH01 xuống **30 yêu cầu**: 24 chức năng, 3 phi chức năng, 2 ràng buộc, 1 giả định.
+Bản nháp của A, đã sửa theo góp ý của B. B đã duyệt ở PR #2, còn chờ C. Danh sách rút từ 52 yêu cầu của BTH01 xuống **30 yêu cầu**: 24 chức năng, 3 phi chức năng, 2 ràng buộc, 1 giả định.
 
 **Quy ước.** Yêu cầu giữ lại dùng nguyên mã BTH01. REQ-53 đến REQ-56 là mục mới, bổ sung loại còn thiếu. Mã REQ-N để dành cho yêu cầu sinh ra từ biện pháp ở ND3. Cột Nguồn dùng mã của BTH01: PV, PVB, PVC là phỏng vấn, Q là câu khảo sát, S là tài liệu, QD là đề xuất của P01, LOG và VX là mục còn mở. Dấu **?** là mục mơ hồ hoặc nghi ngờ, giải thích ở phần 2.
 
@@ -24,8 +24,8 @@ Bản nháp của A, đã sửa theo góp ý của B, chờ B và C duyệt. Dan
 
 | Mã | Mô tả | Loại | Nguồn | Gộp từ | ? |
 |---|---|---|---|---|---|
-| REQ-20 | Tin được duyệt trước khi công khai. | Chức năng | PV-10, PVB-02, PVB-03, Q9 | | ? |
-| REQ-22 | Chợ chuyển tin có từ ngữ, ảnh đáng ngờ hoặc khó kiểm tra tự động cho người kiểm duyệt trước khi đăng. | Chức năng | QD-02, PVB-04, PVB-05 | | ? |
+| REQ-20 | Tin được máy hoặc người kiểm duyệt duyệt trước khi công khai. | Chức năng | PV-10, PV-BS-02, PVB-02, PVB-03, Q9 | | |
+| REQ-22 | Chợ chuyển tin có từ ngữ, ảnh đáng ngờ hoặc khó kiểm tra tự động cho người kiểm duyệt trước khi đăng. | Chức năng | QD-02, PVB-04, PVB-05 | | |
 | REQ-53 | Mỗi tin chờ duyệt có kết quả trong một thời hạn định trước. | Phi chức năng | PVB-02, LOG-04 | Mới | ? |
 | REQ-19 | Người dùng gửi được báo cáo vi phạm, kèm bằng chứng nếu có. | Chức năng | PV-09, PVB-06, PVC-10 | 44 | |
 
@@ -65,7 +65,6 @@ Bản nháp của A, đã sửa theo góp ý của B, chờ B và C duyệt. Dan
 
 | Mã | Điểm cần làm rõ | Xử lý ở |
 |---|---|---|
-| REQ-20, REQ-22 | "Duyệt" ở REQ-20 là người duyệt từng tin hay gồm cả kiểm tra tự động? Nếu gồm cả tự động thì hai yêu cầu cùng thỏa được: mọi tin qua kiểm tra tự động, tin nghi vấn mới chuyển cho người kiểm duyệt. Nếu bắt buộc người duyệt từng tin thì thời gian chờ có thể kéo dài (LOG-04). Cần hỏi lại P01. | ND1, ND4 |
 | REQ-12, REQ-24 | Người bán hết quyền chọn người mua từ lúc nào? Ở Q10, 17/51 người chọn "tùy trường hợp" (LOG-01). | ND1 |
 | REQ-13 | Hành động nào được tính là chốt mua? Chưa ai nói trực tiếp, nhóm suy luận từ phỏng vấn. | ND1 |
 | REQ-35, REQ-37 | Ai đặt hạn giữ chỗ và hạn bao lâu? Hết hạn có chấm dứt giao dịch khi đã cọc không (LOG-15)? | ND1, ND5 |
@@ -80,6 +79,8 @@ Bản nháp của A, đã sửa theo góp ý của B, chờ B và C duyệt. Dan
 | REQ-09 | Ảnh là bắt buộc hay chỉ khi có? REQ-08 ghi "nếu có", nhóm của P02 thì yêu cầu ảnh. | ND5 |
 | REQ-53, REQ-54 | Chưa có mốc bắt đầu, mốc kết thúc và ngưỡng đo. P02 ước tính chờ duyệt từ 15 phút đến vài tiếng (PVB-02). | ND5 |
 | REQ-55 | Chưa hỏi phía trường. Nếu trường không hỗ trợ xác minh thì REQ-40 không thực hiện được, cần đưa vào bảng rủi ro. | ND2 |
+
+**Đã làm rõ.** P01 trả lời bổ sung (PV-BS-02, A ghi lại ngày 01/01/2027): máy kiểm tra trước khi đăng cũng được, không bắt buộc người duyệt từng tin. Vì vậy REQ-20 và REQ-22 cùng thỏa được. Ở ND4 vẫn so sánh các phương án duyệt vì chúng khác nhau về thời gian chờ và công sức.
 
 **Gợi ý 15 REQ cho ma trận xung đột ở ND1:** REQ-12, 13, 15, 16, 17, 20, 22, 24, 32, 35, 37, 41, 42, 45, 56.
 
@@ -122,7 +123,7 @@ Bản nháp của A, đã sửa theo góp ý của B, chờ B và C duyệt. Dan
 
 ## 4. Ba điểm cần duyệt
 
-B đã đồng ý cả ba điểm ngày 01/01/2027, còn chờ C.
+B đã đồng ý cả ba điểm ngày 01/01/2027. A chốt giữ 30 yêu cầu. C báo lại nếu kịch bản cần mục nào đã hoãn.
 
 1. **Bốn mục mới:** REQ-53 đến REQ-56 là suy luận của nhóm từ nguồn BTH01, không phải lời nguyên văn của người được phỏng vấn.
 2. **REQ-45 là ràng buộc:** BTH01 xếp mục này là chức năng. A đổi loại vì đây là quy tắc hai bên tự tuân theo, chợ không tự thực hiện được.
