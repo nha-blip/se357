@@ -19,11 +19,11 @@ Mốc Git `2f77763` gồm [BTH01](../BaiThucHanh01_Bai1-4.md) mục 4.1–4.4 v�
 
 ## Nhận diện rủi ro
 
-Đối chiếu [sơ đồ ngữ cảnh](../SoDoNguCanh_ChoDoCu.png) với [REQ-v1](REQ-v1.md). Hai bên tự giao nhận và thanh toán theo REQ-21. Dấu * ở ND2 chỉ REQ-23, REQ-46 và REQ-52 đang hoãn, lần lượt dùng để xét R-03, R-09 và R-08.
+Đối chiếu [sơ đồ ngữ cảnh](../SoDoNguCanh_ChoDoCu.png) với [REQ-v1](REQ-v1.md). Hai bên tự giao nhận và thanh toán theo REQ-21. Dấu * ở ND2 chỉ REQ-23, REQ-46 và REQ-52 đang hoãn, lần lượt dùng để xét R-03, R-03/R-09 và R-08.
 
 | Giao diện hoặc luồng | Sự cố cần xét | Mã hoặc phạm vi |
 |---|---|---|
-| Sinh viên bán hoặc tặng ↔ chợ | Khai sai tình trạng đồ, xác nhận trùng hoặc mở lại tin đã chốt khi hết giữ chỗ | R-05, R-01, R-07 |
+| Sinh viên bán hoặc tặng ↔ chợ | Khai sai tình trạng đồ, giao ngoài chợ cho người khác, xác nhận trùng hoặc mở lại tin đã chốt khi hết giữ chỗ | R-05, R-01, R-07 |
 | Sinh viên mua hoặc nhận ↔ chợ | Thấy tin đã bán, thấy liên hệ người mua cũ hoặc chờ hủy quá lâu | R-12, R-10 (VX4), R-03 (VX3) |
 | Người kiểm duyệt ↔ chợ, quy tắc nội dung (VX2) | Bỏ sót điều kiện ép cọc hoặc thiếu chứng cứ khi xử lý phản ánh | R-06, R-09 |
 | Quản trị chợ ↔ chợ, căn cứ tiếp nhận và chuyển khiếu nại S09, S11 (VX6) | Đề nghị hỗ trợ không được xử lý khi một bên im lặng hoặc thiếu thông tin | R-03, R-09 |
@@ -34,7 +34,14 @@ Mốc Git `2f77763` gồm [BTH01](../BaiThucHanh01_Bai1-4.md) mục 4.1–4.4 v�
 | Hai bên tự chuyển tiền qua ngân hàng hoặc ví, người bán tự báo nhận tiền (VX1) | Cọc ngoài chợ không được báo, khó chứng minh thanh toán khi hủy | R-02, R-09. Loại lỗi xử lý lệnh của ngân hàng vì chợ không chuyển tiền. |
 | Quản trị nhóm hiện tại, Facebook và Zalo ↔ sinh viên | Trao đổi riêng làm mất dấu thỏa thuận | R-09. Loại việc đồng bộ bài và duyệt nhóm cũ vì chưa có luồng tích hợp với chợ. |
 
-Theo [PR #3 tại 058ea65](https://github.com/nha-blip/se357/pull/3), X-01, X-04 và X-05 còn chờ B và C. Nếu hai bên khai chưa cọc rồi chuyển tiền ngoài chợ mà không báo, việc tự hủy sau thời hạn vẫn có thể dẫn đến mất cọc (R-02). Nếu đang kiểm tra đồ và chưa trả đủ, X-05 đề xuất cho hủy ngay vì đồ khác mô tả. Phản hồi của người bán không khôi phục giao dịch. Hoàn cọc và kiểm tra lại tin là hai việc riêng.
+### Quy tắc ảnh hưởng trực tiếp đến rủi ro
+
+B đã duyệt [PR #3](https://github.com/nha-blip/se357/pull/3). X-01 đến X-08 của bản này còn chờ C. Các thay đổi sau đây theo [bản ND5 tại 6d8f42d](https://github.com/nha-blip/se357/blob/6d8f42daaab31bf1542574c923f26e0c703524fa/BTH02/ND5-DacTa.md) ở PR #4 vẫn là đề xuất.
+
+- **R-01**. P03 đã chốt giá và hẹn nhưng người bán giao cho người đến sớm hơn (PVC-06, PVC-08). Chỉ người bán xác nhận chốt. Họ có thể giao ngoài chợ mà không chốt lần hai. Trong phạm vi người mua đầu vẫn đến hẹn, nhánh C1 này tự nó đủ gây sự cố. Cây R-01 có tập cắt tối thiểu `{{A1,A2}, {B1,B2}, {C1}}`. C1 là điểm hỏng đơn. CM-04 nhắc xác nhận trước khi đi, không thể buộc người bán giữ đồ.
+- **R-03, R-02, R-09**. Khi bên còn lại im lặng đến hạn trả lời đề nghị hủy, X-04 chỉ cho tự hủy (K3) nếu cả hai xác nhận chưa cọc, chưa có mốc nhận tiền và chưa có mốc nhận đồ. Nếu có cọc, chưa rõ tình trạng cọc, đã trao tiền hoặc đồ thì chuyển người kiểm duyệt xác minh (K5). TS-02 đề xuất 24 giờ từ lúc gửi thông báo. Không có cọc nhưng đã trả đủ vẫn thuộc K5. Nếu bên còn lại từ chối đúng hạn thì giữ giao dịch (K4). Giao nhận ngoài chợ không được báo vẫn là rủi ro.
+- **R-05**. X-05 ưu tiên hơn X-04. Khi đang kiểm tra, chưa thanh toán đủ và thấy đồ sai mô tả, người mua ghi lý do và gửi ảnh để hủy ngay (K1). Nếu hai bên đồng ý hủy thì áp dụng K2 khi không thuộc K1. Sau K1, K2 hoặc K3, bảng 3.4 xử lý bất đồng và hoàn cọc riêng. Hủy không bảo đảm hoàn tiền.
+- **R-06**. P03 cho rằng món từ 300.000 đồng có thể cần cọc (PVC-BS-01). X-06 và TS-06 dự kiến cấm ghi yêu cầu cọc trên tin dưới ngưỡng, cho phép từ đúng 300.000 đồng. Đây là ngưỡng giá món đồ. Chưa có trần cọc, chưa hỏi người bán và vẫn có thể đòi cọc ngoài chợ.
 
 ### Đối chiếu danh sách Boehm
 
@@ -52,22 +59,24 @@ Chưa có kịch bản để ghi mã bước. Các mô tả dưới đây là đ
 | R-11 · Trường không phản hồi | Yêu cầu trường xác minh tư cách. Nếu nằm ngoài kịch bản, ghi rõ phụ thuộc triển khai. | Chờ C |
 | R-01 · Hai lượt chốt đồng thời | Người bán xác nhận đề nghị mua và chợ khóa tin theo đề xuất X-01 | Chờ C |
 
-## Thử công thức Exposure trước buổi 1
+## Đơn vị ước lượng và cách nhập điểm
 
-**Chưa chốt ND2.** Codex đặt số thử cho 24 kết cục ở Exposure!6:29. BTH01 chỉ giúp nhận diện tình huống. Chưa có dữ liệu theo tuần để xác định L hay thang thiệt hại được nhóm duyệt để xác định S. Độ bất định cao, kể cả thứ tự sáu mã. Cột I dẫn căn cứ định tính, J nêu giả định khiến kết cục dễ hoặc khó xảy ra hơn, K giải thích mức thiệt hại. Các giả định chỉ giải thích thứ tự tương đối, chưa đủ để suy ra trị số chính xác.
+**Chưa có điểm do thành viên nhóm cung cấp.** Trong chế độ **Thử**, Codex giả định một tuần thí điểm có 10 giao dịch đã chốt, cùng các lượt đăng, tìm và xác minh liên quan. Đây là quy mô thử công thức. SL-01 đếm tin đăng, không cho biết số giao dịch. Không suy ra L từ 280 tin hoặc từ số người khảo sát. Dùng cùng một tuần để so sánh cả rủi ro trước chốt và rủi ro tiến trình R-11. Nếu đổi quy mô, phải ước lượng lại.
 
-Với mỗi mã trong một tuần thử nghiệm, xét sự cố đầu tiên và chỉ tính kết cục nặng nhất của sự cố đó. Hai dòng liền nhau loại trừ nhau. Mỗi L là xác suất tuyệt đối trong tuần. Phần còn lại là xác suất không ghi nhận hai kết cục này. P bằng tổng hai L, tối đa 1. Lưới dùng P và S lớn nhất của cặp. Exposure cộng hai tích L × S. Ví dụ R-01 có 0,20 × 6 + 0,12 × 9 = 2,28.
+Với mỗi mã, chọn kết cục nặng nhất trong tuần. Nếu gặp cả hai thì chỉ ghi kết cục nặng hơn. Hai L là xác suất tuyệt đối của hai kết cục loại trừ nhau, phần còn lại là không xảy ra. P bằng tổng hai L, tối đa 1. Lưới dùng P và mức S lớn nhất của cặp. Exposure bằng tổng hai tích L × S. Ví dụ thử R-01 có 0,20 × 6 + 0,12 × 9 = 2,28.
+
+1. Trên **Phiếu nhóm**, nhập 24 dòng từ 6 đến 29. Cột E là L từ 0 đến 1, F là S nguyên từ 1 đến 10, H là họ tên người ước lượng, I là căn cứ. Không ghi tên thành viên cho số thử của Codex.
+2. Chọn **Nhóm** tại C4. Chỉ khi cả 24 dòng hợp lệ mới có xếp hạng đầy đủ. Kiểm tra người ước lượng tại Exposure cột H. Các cột J–M của Exposure chỉ mô tả ví dụ thử.
+3. Khi đổi nhóm 3 hoặc 6 mã dẫn đầu, rà lại biện pháp, trọng số, mức giảm và chi phí trước khi dùng DDP. Hai cây trong bảng tính là bản gợi ý chờ C đối chiếu.
 
 | Hạng thử | Mã | Exposure thử | Biện pháp tạm trong LOG-02 |
 |---|---|---|---|
-| 1 | R-03 | 2,40 | CM-01 nhắc phản hồi, CM-02 chuyển ca quá hạn có cọc hoặc chưa rõ |
-| 2 | R-01 | 2,28 | CM-03 kiểm tra và khóa tin trong một giao dịch, CM-04 chặn xác nhận giao lần hai |
-| 3 | R-05 | 1,95 | CM-05 công khai lỗi, CM-06 dừng nhận và báo sai mô tả |
-| 4 | R-09 | 1,70 | Chờ nhóm |
-| 5 | R-02 | 1,60 | Chờ nhóm |
-| 6 | R-11 | 1,50 | Chờ nhóm |
-
-B rà từng cặp, thay số thử, ghi người ước lượng ở H, cập nhật căn cứ và ghi người duyệt cùng ngày duyệt tại L:M. Không sắp xếp riêng Exposure. Nếu đổi quy ước sự kiện, sửa cách tính P và chú thích Lưới. LOG-02 ghi hạng tạm ở F15:F26 và gắn CM cố định theo mã R ở dòng 27–32. Nếu Ưu tiên đổi thứ tự, đối chiếu lại mã trước khi nhập chi phí ND3. Chờ C cung cấp kịch bản và cây để B kiểm tra tầng, cổng AND/OR, tập cắt và điểm hỏng đơn. Hai cây hiện có là bản nháp. Chờ nhóm duyệt và A kiểm tra ND2.
+| 1 | R-03 | 2,40 | CM-01 nhắc trả lời, CM-07 theo dõi biên nhận K5 |
+| 2 | R-01 | 2,28 | CM-03 cảnh báo tin trùng, CM-04 xác nhận trước giờ hẹn |
+| 3 | R-05 | 1,95 | CM-05 kiểm tra lỗi theo loại đồ, CM-08 lưu bản tin lúc chốt |
+| 4 | R-09 | 1,70 | CM-04, CM-05, CM-07, CM-08 bổ sung dấu vết |
+| 5 | R-02 | 1,60 | CM-07 và CM-08 hỗ trợ đối chiếu khi tranh chấp cọc |
+| 6 | R-11 | 1,50 | CM-09 thử kênh xác minh dự phòng với trường |
 
 ## Câu hỏi còn mở cho B
 

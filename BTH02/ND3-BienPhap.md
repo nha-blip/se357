@@ -1,25 +1,33 @@
-# ND3 · So sánh biện pháp xử lý rủi ro
+# ND3 · Biện pháp bổ sung cho chợ đồ cũ
 
-**Mô phỏng của Codex, chờ nhóm duyệt.** Ba mã tạm dẫn đầu lấy từ trang Ưu tiên. Sáu đề xuất lấy từ LOG-02 dòng 27–32, chiến thuật theo đề BTH02 trang 4. Nhóm cần xác nhận thứ hạng, phạm vi biện pháp, mức giảm và công sức trước khi ra quyết định.
+**Đề xuất thử tập 57** gồm CM-01, CM-04, CM-05 và CM-08. Bốn biện pháp nhắc trước hạn, giảm chuyến đi hụt và giữ căn cứ đối chiếu khi đồ sai mô tả. Kết quả dựa trên số thử của Codex, chưa phải lựa chọn của nhóm. Xem [căn cứ ND2](ND2-CanCu.md) và [bảng tính](BTH02_LOG-02_ND2.xlsx).
 
-## Cách đọc RRL
+## Quy tắc phải giữ trong mọi phương án
 
-ND3 lấy Exposure trước từ ND2 cột H theo mã R. Mức giảm là phần tổn thất kỳ vọng mà một biện pháp riêng lẻ có thể ngăn được. Exposure sau bằng Exposure trước nhân với (1 − mức giảm). RRL bằng chênh lệch Exposure chia cho số người-giờ triển khai. RRL càng cao thì mỗi người-giờ càng giảm được nhiều điểm Exposure.
+Theo [PR #4](https://github.com/nha-blip/se357/pull/4), hai quy tắc sau thuộc phạm vi cơ bản của REQ-16. Loại cả chi phí và hiệu quả của chúng khỏi danh sách tùy chọn. Ngân sách DDP chỉ dành cho phần bổ sung.
 
-Các tỷ lệ dưới đây là giả định để so sánh, chưa được đo. Codex giả định mức giảm cao nhất khi hệ thống trực tiếp ngăn sự cố, thấp hơn khi cần người dùng phản hồi hoặc khi một phần thiệt hại đã xảy ra. Chi phí gồm giờ xây dựng và kiểm thử cho một lần triển khai, chưa tính công kiểm duyệt định kỳ.
+- **CM-02 / X-04**. Hết hạn trả lời đề nghị hủy mà bên kia im lặng, chỉ tự hủy nếu cả hai đã xác nhận chưa cọc và chưa có mốc nhận tiền hay nhận đồ. Khi không đủ điều kiện đó, chợ chuyển giao dịch sang chờ xác minh.
+- **CM-06 / X-05**. Người mua đang kiểm tra, chưa trả đủ, thấy đồ khác mô tả và gửi lý do kèm ảnh thì hủy ngay. Bước này ưu tiên hơn X-04. Hoàn cọc và xử lý lại tin là hai việc riêng.
 
-| R · CM | Căn cứ chọn mức giảm giả định | Xây dựng + kiểm thử (người-giờ) | Exp trước → sau | RRL |
-|---|---|---|---|---|
-| R-03 · CM-01 | 30% vì nhắc gần hạn giúp người bỏ sót phản hồi, vẫn có người cố tình im lặng | 4 lập lịch nhắc + 2 thử hủy nhắc khi đã trả lời | 2,4 → 1,68 | **0,12000** |
-| R-03 · CM-02 | 45% vì chuyển ca có cọc hoặc chưa rõ giúp rút ngắn chờ đợi, còn phụ thuộc người duyệt | 8 phân loại và chuyển ca + 4 thử các trạng thái cọc | 2,4 → 1,32 | 0,09000 |
-| R-01 · CM-03 | 80% vì khóa cùng lúc với chốt ngăn chốt kép trong chợ, vẫn có thể bán ngoài chợ | 6 xử lý giao dịch + 4 thử chốt đồng thời | 2,28 → 0,456 | **0,18240** |
-| R-01 · CM-04 | 40% vì kiểm tra mã ở bước giao có thể quá muộn để tránh mất chuyến đi | 5 đối chiếu mã + 3 thử mã sai hoặc hết hiệu lực | 2,28 → 1,368 | 0,11400 |
-| R-05 · CM-05 | 35% vì khai lỗi kèm ảnh giúp phát hiện sai lệch trước hẹn, khó thấy lỗi ẩn | 4 sửa mẫu đăng + 2 thử thiếu ảnh hoặc thông tin | 1,95 → 1,2675 | **0,11375** |
-| R-05 · CM-06 | 50% vì dừng nhận trước khi trả đủ hạn chế mất tiền, vẫn mất công đi và có thể tranh chấp cọc | 7 xử lý báo lỗi và hủy + 3 thử luồng có cọc và không cọc | 1,95 → 0,975 | 0,09750 |
+**REQ-N-01 đề xuất cho A** (R-03, R-09, CM-02). Khi hết hạn trả lời đề nghị hủy mà bên còn lại chưa trả lời, chợ chuyển giao dịch cho người kiểm duyệt xác minh nếu đã trao tiền hoặc đồ, đã cọc hoặc chưa rõ tình trạng cọc. TS-02 đề xuất 24 giờ từ lúc gửi thông báo. Không áp dụng cho X-05. Ca kiểm thử gồm không cọc nhưng đã trả đủ, đã giao đồ nhưng chưa trả tiền, và chỉ một bên xác nhận chưa cọc. Cả ba phải sang K5.
 
-Theo các giả định ban đầu, **CM-01** có RRL cao hơn cho R-03, **CM-03** cho R-01 và **CM-05** cho R-05. Với R-03 và R-05, phương án còn lại giảm được nhiều điểm hơn nhưng cần nhiều giờ hơn. Việc chọn cả tập theo ngân sách cần xét DDP và chỉ tính chi phí mỗi CM một lần.
+Đề xuất giữ mã REQ-N-01 dưới REQ-16 để A truy xuất khi lập REQ-v2. Với REQ-46, chỉ cấp người kiểm duyệt được phân công quyền xem mốc tiền, đồ, cọc và chứng cứ của giao dịch được chuyển đến. Kết thúc xử lý thì thu hồi quyền. Nếu phải tách thành một mục mới trong danh sách 30 yêu cầu, nhóm có thể cân nhắc gộp REQ-41 và REQ-42 về xem uy tín người bán.
 
-Khi thử lại, sửa người-giờ ở ND3!G13:G18 và mức giảm từ 0% đến 100% ở K13:K18. B6:H8 chỉ hiển thị kết quả. Khi thứ hạng đổi, đối chiếu lại mã trong LOG-02 trước khi thay cặp so sánh. Bảng trên lưu kết quả mô phỏng ban đầu.
+## RRL theo từng rủi ro
+
+RRL bằng (Exposure trước − Exposure sau) chia số người-giờ. Exposure sau bằng Exposure trước × (1 − mức giảm). Cột G và K trang ND3 lần lượt chứa công sức và mức giảm thử. Số giờ gồm xây dựng và kiểm thử, chưa gồm vận hành thường xuyên. Nhóm cần thay số thử, ghi người ước lượng và căn cứ trước khi dùng.
+
+| Rủi ro, biện pháp | Phần bổ sung và căn cứ giả định | Giảm | Giờ xây dựng + thử | Exp trước → sau | RRL |
+|---|---|---:|---:|---:|---:|
+| R-03, CM-01 | Nhắc trước hạn. Không xử lý được người cố tình im lặng. | 30% | 4 + 2 | 2,40 → 1,68 | 0,12000 |
+| R-03, CM-07 | Kiểm tra biên nhận K5, thử lại và báo quản trị khi chuyển lỗi. Vẫn phụ thuộc người kiểm duyệt. | 45% | 8 + 4 | 2,40 → 1,32 | 0,09000 |
+| R-01, CM-03 | REQ-24 đã khóa từng tin. Phát hiện tin trùng của cùng người bán chỉ giảm rủi ro ở tin khác trong chợ, không chặn PVC-06. | 20% | 6 + 4 | 2,28 → 1,824 | 0,04560 |
+| R-01, CM-04 | Hỏi người bán còn đồ trước giờ hẹn và báo người mua nếu đã giao hoặc chưa xác nhận. Không tự hủy vì thiếu trả lời. | 40% | 5 + 3 | 2,28 → 1,368 | 0,11400 |
+| R-05, CM-05 | REQ-09 đã có mô tả và ảnh thật. Thêm danh sách lỗi theo loại đồ, cảnh báo câu trả lời mâu thuẫn. Vẫn có lỗi ẩn. | 35% | 4 + 2 | 1,95 → 1,2675 | 0,11375 |
+| R-05, CM-08 | Lưu phiên bản tin tại lúc chốt để đối chiếu khi tin bị sửa. Không trì hoãn X-05. | 35% | 7 + 3 | 1,95 → 1,2675 | 0,06825 |
+| R-11, CM-09 | Thử kênh xác minh dự phòng với trường. Nếu không có kênh được phép, giữ trạng thái chưa xác minh. | 50% | 6 + 4 | 1,50 → 0,75 | 0,07500 |
+
+CM-01, CM-04 và CM-05 dẫn ba cặp RRL trong ví dụ. DDP xét sáu biện pháp, thay CM-03 bằng CM-09 vì CM-03 không xử lý điểm hỏng đơn C1 và có RRL thấp hơn CM-04. CM-09 giúp đánh giá chi phí khi cần ưu tiên xác minh sinh viên.
 
 ## DDP · Chọn tập theo ngân sách
 
@@ -38,14 +46,28 @@ Mỗi ô tác động biểu diễn mức cản trở mục tiêu khi sự cố 
 
 DDP lấy P theo mã từ ND2. Severity bằng P nhân tổng tác động có trọng số. Loss của mỗi mục tiêu bằng trọng số nhân tổng các tích P × tác động. Hai cách cộng cùng cho **0,870200** điểm mỗi tuần. Thang này khác điểm hệ quả trong ND2.
 
-Sáu mức giảm chính lấy từ cột K của ND3. Codex giả định thêm tác động chéo như sau.
+Trang DDP dùng sáu cột theo thứ tự R-03, R-01, R-05, R-09, R-02, R-11. Ngoài mức giảm chính liên kết từ ND3, các ô tác động chéo cũng là giả định thử.
 
-- CM-02 giảm 25% R-02 nhờ kiểm tra cọc trước khi xử lý và 10% R-09 nhờ có hồ sơ chuyển ca.
-- CM-04, CM-05, CM-06 lần lượt giảm 20%, 10%, 30% R-09. Mã chốt giúp đối chiếu người nhận, ảnh đăng chỉ cho biết tình trạng ban đầu, ảnh khi báo lỗi sát thời điểm giao nhất.
-- Các ô còn lại bằng 0 vì chưa có cơ chế trực tiếp để tính thêm lợi ích. Cả sáu biện pháp đều chưa giải quyết R-11.
+- CM-07 giảm 10% R-09 và 15% R-02 nhờ biên nhận chuyển hồ sơ có cọc.
+- CM-04, CM-05 và CM-08 giảm lần lượt 20%, 10% và 30% R-09 nhờ phản hồi trước hẹn, danh sách lỗi và bản tin gốc. CM-08 giảm thêm 15% R-02 nhờ lưu điều kiện cọc lúc chốt.
+- Các tác động khác đặt bằng 0 khi chưa có căn cứ. Hiệu quả gộp trên một rủi ro là 1 trừ tích các phần còn lại. Ví dụ 10% và 30% cùng áp dụng cho R-09 cho kết quả 37%.
 
-Theo đề BTH02 trang 4–5, mỗi biện pháp chỉ tính công một lần. Mỗi biện pháp tiếp theo giảm trên phần còn lại. Ví dụ, CM-02 và CM-05 cùng giảm R-09 được 1 − 0,9 × 0,9 = 19%. Trang Tổ hợp cộng các tỷ lệ giảm gộp nhân Severity tương ứng. Cột P bỏ trống khi vượt hạn mức hoặc dữ liệu chưa hợp lệ. Khi hòa điểm, chọn tập ít người-giờ nhất, rồi lấy mã tập nhỏ nhất.
+## Độ nhạy và quyết định
 
-**Kết quả mô phỏng ban đầu.** Có 43 trong 64 tập đáp ứng ngân sách 60% × 52 = 31,2 người-giờ. Tập 22 gồm **CM-02, CM-03, CM-05** dùng 28 người-giờ và giảm 0,329895 điểm mỗi tuần. Tập 42 gồm CM-02, CM-04, CM-06 dùng 30 người-giờ và giảm 0,328340 điểm. Chênh lệch chỉ 0,001555 điểm nên nhóm cần rà lại mức giảm, nhất là các giả định về chứng cứ. Xem kết quả cập nhật ở LOG-02 dòng 34.
+Ở bản trước, 8/11 ô mức giảm khác 0 có thể làm đổi tập khi dịch 5 điểm phần trăm theo [phép thử của A](https://github.com/nha-blip/se357/pull/5#discussion_r5117609114). Chênh lệch 0,001555 chỉ thuộc mô hình cũ. Không so trực tiếp mã tập giữa hai phiên bản vì danh sách CM đã đổi.
 
-**REQ-N-01 dự thảo · R-03 · CM-02 · REQ-15, REQ-16.** Khi quá hạn phản hồi hủy mà có cọc hoặc chưa rõ tình trạng cọc, chợ chuyển hồ sơ cho người kiểm duyệt. Chờ A xác định hạn phản hồi và quyết định đưa vào REQ-v2. Nếu tập chọn thay đổi, cần kiểm tra lại nguồn đề xuất ở LOG-02 dòng 35.
+**Mô hình mới.** Các cột C–H trang Tổ hợp lần lượt là CM-01, CM-07, CM-09, CM-04, CM-05, CM-08. Có 43/64 tập trong ngân sách 60% × 52 = 31,2 người-giờ. Khi hòa điểm, chọn chi phí thấp hơn rồi đến mã tập nhỏ hơn.
+
+| Tập | Biện pháp | Người-giờ | Hiệu quả thử | Đánh đổi |
+|---|---|---:|---:|---|
+| 57 | 01, 04, 05, 08 | 30 | 0,3040315 | Phòng lỗi trước hẹn và giữ chứng cứ sau chốt |
+| 42 | 07, 04, 08 | 30 | 0,30034225 | Tăng độ tin cậy khi chuyển hồ sơ, bỏ nhắc trước hạn và danh sách lỗi |
+| 29 | 01, 09, 04, 05 | 30 | 0,2779900 | Tập cao nhất có cả xác minh dự phòng và xử lý điểm hỏng C1 |
+
+Thay từng ô rồi khôi phục trước lần thử tiếp theo. Với 12 mức giảm khác 0, tăng và giảm riêng 5 điểm phần trăm cho 24 lần thử. Có 4 lần chuyển từ tập 57 sang 42. Ví dụ giảm ND3!K17 từ 35% xuống 30%. Với 6 chi phí thay riêng ±2 người-giờ, 6/12 lần chuyển sang tập 27. Ví dụ giảm ND3!G13 từ 6 còn 4 thì tổng công giảm còn 50, ngân sách thành 30 và tập 27 đạt 0,3072325.
+
+Ưu tiên thử 57 vì CM-04 nhắm vào tình huống P03 kể, còn CM-05 giúp tránh sai mô tả trước khi người mua di chuyển. X-04 và X-05 vẫn phải hoạt động dù chọn tập nào. Nếu thử nghiệm cho thấy thất lạc hồ sơ K5 nhiều hơn dự kiến, cân nhắc 42. Nếu trường yêu cầu kênh xác minh dự phòng trước khi triển khai, cân nhắc 29. Nhóm cần xác nhận giả định trước khi đưa lựa chọn vào LOG-02.
+
+## Bàn giao ND4
+
+Chỉ dùng [ND4-AHP.xlsx của A ở PR #6](https://github.com/nha-blip/se357/pull/6). B tự chấm 28 cặp tại `Diem_B` cho REQ-33, 39, 20, 35, 24, 16, 29 và 40. Sau khi nhóm điền `ThongNhat`, kiểm tra cả hai CR ≤ 0,1 trước khi dùng kết quả.
