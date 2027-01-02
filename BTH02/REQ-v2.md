@@ -23,7 +23,7 @@
 | REQ-34 | Tin hiển thị trạng thái còn hàng, đang giữ chỗ hoặc đã bán. | Chức năng | Chấp nhận | Nhóm xếp | – | |
 | REQ-39 | Người mua tìm tin theo tên món đồ, với giáo trình thì theo mã môn và phiên bản. | Chức năng | Chấp nhận | AHP | – | |
 | REQ-28 | Người mua lọc tin theo giá, khu vực, danh mục và tình trạng món đồ. | Chức năng | Chấp nhận | Nhóm xếp | – | |
-| REQ-54 | Chợ hiển thị trạng thái mới của tin trong 1 phút sau khi tin được giữ chỗ, hết giữ chỗ, chốt mua, mở bán lại hoặc đã bán. | Phi chức năng | Sửa | Nhóm xếp | ND5 (TS-04) | |
+| REQ-54 | Khi tin được giữ chỗ, hết giữ chỗ, chốt mua, mở bán lại hoặc đã bán, chợ hiển thị trạng thái mới trong 1 phút ở ít nhất 95% số lần và không quá 5 phút ở mọi lần. | Phi chức năng | Sửa | Nhóm xếp | ND5 (TS-04) | |
 
 ### Duyệt tin và báo cáo vi phạm
 
@@ -31,7 +31,7 @@
 |---|---|---|---|---|---|---|
 | REQ-20 | Tin được kiểm tra tự động hoặc kiểm duyệt trước khi công khai. | Chức năng | Sửa | AHP | X-09, PV-BS-02. Xem lại theo phương án duyệt ở ND4 | |
 | REQ-22 | Chợ chuyển tin có từ ngữ, ảnh đáng ngờ hoặc khó kiểm tra tự động cho người kiểm duyệt trước khi đăng. | Chức năng | Chấp nhận | Nhóm xếp | X-09. Xem lại theo phương án duyệt ở ND4 | |
-| REQ-53 | Chợ trả kết quả duyệt trong 2 giờ cho mỗi tin được gửi từ 7h đến 22h. | Phi chức năng | Sửa | Nhóm xếp | ND5 (TS-05). Xem lại theo phương án duyệt ở ND4 | |
+| REQ-53 | Chợ trả kết quả duyệt trong 2 giờ cho ít nhất 90% số tin được gửi từ 7h đến trước 22h. | Phi chức năng | Sửa | Nhóm xếp | ND5 (TS-05). Xem lại theo phương án duyệt ở ND4 | |
 | REQ-19 | Người dùng gửi được báo cáo vi phạm, kèm bằng chứng nếu có. | Chức năng | Chấp nhận | Nhóm xếp | X-04 | |
 
 ### Trao đổi, giữ chỗ và chốt mua
@@ -52,6 +52,7 @@
 |---|---|---|---|---|---|---|
 | REQ-15 | Gồm 15a: chợ chuyển đề nghị hủy kèm hạn trả lời cho bên còn lại. 15b: chợ báo cho hai bên kèm lý do khi giao dịch đã hủy. | Chức năng | Sửa | Nhóm xếp | X-04, ND5 (TS-02, TS-03) | |
 | REQ-16 | Giao dịch đã chốt mua chỉ được hủy trong các trường hợp ghi ở bảng quyết định về hủy. | Chức năng | Sửa | AHP | X-03, X-04, X-05, ND5 (bảng 3.2) | |
+| REQ-N-01 (con của REQ-16) | Khi hết hạn trả lời đề nghị hủy mà bên còn lại chưa trả lời, chợ chuyển giao dịch cho người kiểm duyệt xác minh nếu đã trao tiền hoặc đồ, đã cọc hoặc chưa rõ tình trạng cọc. | Chức năng | Mới | Theo REQ-16 | X-04, CM-02, ND5 (K5, TS-02). Không áp dụng cho X-05 | R-03, R-09 |
 | REQ-29 | Chợ ghi riêng tình trạng cọc, mốc nhận đủ tiền và mốc nhận đồ theo xác nhận của hai bên. | Chức năng | Sửa | AHP | X-04 | |
 | REQ-21 | Hai bên tự thu xếp thanh toán và giao nhận. | Ràng buộc | Chấp nhận | Bắt buộc | X-05 | |
 | REQ-45 | Người mua được kiểm tra món đồ trước khi thanh toán đủ. | Ràng buộc | Sửa | Bắt buộc | X-05, X-06 | |
@@ -66,7 +67,7 @@
 | REQ-41 | Người mua xem đánh giá của người mua trước về người bán. | Chức năng | Chấp nhận | Nhóm xếp | X-08 | |
 | REQ-42 | Người mua xem số liệu tổng hợp về các giao dịch trước của người bán. | Chức năng | Sửa | Nhóm xếp | X-07 | |
 
-**Tổng: 30 yêu cầu**, gồm 14 chấp nhận và 16 sửa.
+**Tổng: 30 yêu cầu**, gồm 14 chấp nhận và 16 sửa. REQ-N-01 là yêu cầu con của REQ-16, có mã riêng để truy xuất về rủi ro nhưng không tính thêm.
 
 Ràng buộc REQ-21 và REQ-45 ghi "Bắt buộc" vì mọi chức năng đều phải tuân theo. Giả định REQ-55 không phải việc cần làm nên không xếp ưu tiên.
 
@@ -77,17 +78,17 @@ Ràng buộc REQ-21 và REQ-45 ghi "Bắt buộc" vì mọi chức năng đều 
 | REQ-23 | Tạm ngừng xác nhận đã bọc hàng khi chờ hủy | Chỉ P01 đề xuất, giao trực tiếp có thể không cần mốc bọc hàng (LOG-03) | ND2 có rủi ro chờ hủy kéo dài |
 | REQ-31 | Biết hạn lấy đồ khi chủ đồ trả phòng | Chỉ có nguồn tài liệu, chưa phỏng vấn sinh viên sắp ra trường | Có phỏng vấn bổ sung |
 | REQ-43 | Người kiểm duyệt yêu cầu bổ sung ảnh | Phụ thuộc phương án duyệt tin | Chọn xong phương án ở ND4 |
-| REQ-46 | Người kiểm duyệt theo dõi trạng thái giao dịch | Chỉ P02 đề xuất, cần xét quyền riêng tư | ND2 có rủi ro thiếu dữ liệu khi tranh chấp |
+| REQ-46 | Người kiểm duyệt theo dõi trạng thái của mọi giao dịch | Chỉ P02 đề xuất, cần xét quyền riêng tư. Phần cần thiết đã đưa vào REQ-N-01 | Quyền xem giới hạn bên dưới không đủ để xử lý R-09 |
 | REQ-52 | Người nhận thay xác nhận bàn giao | Trường hợp riêng, 8/43 người ở Q17 | ND2 có rủi ro giao nhầm ở mức cao |
 
-Quy tắc "chờ xác minh" ở ND5 cần người kiểm duyệt xem được giao dịch đang xét, liên quan trực tiếp đến REQ-46. Nhóm cần quyết định đưa REQ-46 trở lại với phạm vi hẹp, chỉ xem giao dịch được chuyển đến để xác minh, hay giữ hoãn. Nếu đưa lại thì phải gộp hoặc hoãn một mục khác để không vượt 30.
+**Quyền xem giới hạn cho REQ-N-01** (lấy từ REQ-46, theo đề xuất của B ở PR #6). Chỉ người kiểm duyệt được phân công mới xem được giao dịch đã chuyển đến để xác minh, gồm mốc trao tiền, mốc nhận đồ, tình trạng cọc và bằng chứng liên quan. Quyền xem kết thúc khi xử lý xong. Vì vậy REQ-46 bản đầy đủ vẫn hoãn, và không cần gộp REQ-41 với REQ-42.
 
 ## 3. Việc còn lại trước khi chốt
 
 - [ ] Ba người chấm điểm, thống nhất và CR không quá 0,1, rồi điền cột Ưu tiên cho 8 yêu cầu AHP
 - [ ] Nhóm xếp ưu tiên các yêu cầu còn lại
-- [ ] Điền mã rủi ro từ ND2 và thêm REQ-N từ ND3. Danh sách đang ở mức tối đa 30
+- [ ] Điền mã rủi ro từ ND2 sau khi nhóm chấm điểm. REQ-N-01 đã thêm, xem lại nếu ND3 sinh thêm yêu cầu mới
 - [ ] Cập nhật REQ-20, 22, 53 và 43 theo phương án duyệt được chọn
-- [ ] Quyết định về REQ-46
+- [x] Quyết định về REQ-46: giữ hoãn, đưa quyền xem giới hạn vào REQ-N-01 (A và B, chờ C)
 - [ ] B và C duyệt PR của ND5, vì các yêu cầu có ghi X-04, X-06 hoặc ND5 dựa trên đó
 - [ ] Giảng viên ký nhận
