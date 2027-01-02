@@ -1,6 +1,6 @@
 # BTH02 – Nội dung 5: Viết yêu cầu có cấu trúc
 
-Bản nháp, A đã duyệt, chờ B và C. Nội dung dựa trên [REQ-v1](REQ-v1.md), cách giải quyết xung đột ở [ND1](ND1-XungDot.md) và tên gọi trong [thuật ngữ v2](ThuatNgu-v2.md).
+Bản nháp, A đã duyệt và sửa theo nhận xét của B ở PR #4. Chờ C. Nội dung dựa trên [REQ-v1](REQ-v1.md), cách giải quyết xung đột ở [ND1](ND1-XungDot.md) và tên gọi trong [thuật ngữ v2](ThuatNgu-v2.md).
 
 **Phần còn chờ:** mức ưu tiên lấy từ AHP (ND4). Yêu cầu sinh ra từ biện pháp giảm rủi ro (REQ-N) lấy từ ND3.
 
@@ -45,11 +45,19 @@ Phần lớn ngưỡng dưới đây **do nhóm đề xuất**, chưa ai đượ
 | Mã | Tham số | Giá trị | Căn cứ |
 |---|---|---|---|
 | TS-01 | Hạn giữ chỗ | Người bán chọn từ 2 đến 24 giờ, tính từ lúc giữ chỗ | Nhóm đề xuất. P03 muốn có hạn nhưng không nêu số giờ (PVC-10). Tham khảo 2–6 giờ chờ khi chưa cọc (PVB-08) |
-| TS-02 | Hạn trả lời đề nghị hủy | 24 giờ, tính từ lúc thông báo đề nghị hủy được gửi cho bên còn lại | Nhóm đề xuất. PVB-08 có mốc 24 giờ, nhưng đó là thời gian thử liên hệ lại khi đã cọc, không phải hạn trả lời |
+| TS-02 | Hạn trả lời đề nghị hủy | 24 giờ, tính từ lúc thông báo đề nghị hủy được gửi cho bên còn lại | Nhóm đề xuất. PVB-08 có mốc 24 giờ, nhưng đó là thời gian thử liên hệ lại khi đã cọc, không phải hạn trả lời. Xem quy ước bên dưới |
 | TS-03 | Thời gian gửi thông báo | Trong 1 phút | Nhóm đề xuất |
-| TS-04 | Thời gian cập nhật trạng thái tin | Trong 1 phút | Nhóm đề xuất, để giảm việc gặp đồ đã có người nhận (7/32 người ở Q4) |
-| TS-05 | Thời hạn có kết quả duyệt | Trong 2 giờ với tin gửi từ 7h đến 22h | Nhóm đề xuất. Hiện phải chờ từ 15 phút đến vài tiếng (PVB-02). Xem lại sau khi chọn phương án duyệt ở ND4 |
-| TS-06 | Ngưỡng giá được yêu cầu cọc | 300.000 đồng | P03 (PVC-BS-01). Cấm ghi yêu cầu cọc dưới ngưỡng là quy tắc nhóm suy ra |
+| TS-04 | Thời gian cập nhật trạng thái tin | 95% số lần trong 1 phút, mọi lần trong 5 phút | Nhóm đề xuất, để giảm việc gặp đồ đã có người nhận (7/32 người ở Q4) |
+| TS-05 | Thời hạn có kết quả duyệt | 90% số tin trong 2 giờ, tính cho tin gửi từ 7h đến trước 22h | Nhóm đề xuất. Hiện phải chờ từ 15 phút đến vài tiếng (PVB-02). Xem lại sau khi chọn phương án duyệt ở ND4 |
+| TS-06 | Ngưỡng giá được yêu cầu cọc | 300.000 đồng | P03 (PVC-BS-01). Cấm ghi yêu cầu cọc dưới ngưỡng là quy tắc nhóm suy ra. Chưa đặt mức cọc tối đa vì chưa hỏi người bán |
+| TS-07 | Thời gian tối đa để gửi lại thông báo đề nghị hủy bị lỗi | 1 giờ từ lần gửi đầu tiên | Nhóm đề xuất, để giao dịch không bị treo khi thông báo không đến |
+
+**Quy ước tính hạn**
+
+- **Trả lời đúng lúc hết hạn vẫn hợp lệ.** Ví dụ thông báo được gửi lúc 10:00 ngày 5 thì hạn là 10:00 ngày 6. Trả lời lúc 10:00 được tính, từ 10:01 là hết hạn.
+- **Gửi thông báo bị lỗi.** Hạn 24 giờ chỉ bắt đầu khi thông báo gửi thành công. Chợ gửi lại trong tối đa 1 giờ (TS-07). Nếu vẫn lỗi, giao dịch chuyển sang "chờ xác minh", không tự hủy.
+- **Giờ hẹn đến trước khi hết hạn.** Chợ nhắc bên còn lại trả lời trước giờ hẹn, không rút ngắn hạn.
+- **Tin gửi sát 22h.** Tin gửi lúc 21:59 vẫn tính đủ 2 giờ, tức là đến 23:59. Tin gửi từ 22h đến trước 7h không tính vào chỉ tiêu TS-05.
 
 ### 2.2 Phiếu yêu cầu
 
@@ -103,7 +111,7 @@ Phần lớn ngưỡng dưới đây **do nhóm đề xuất**, chưa ai đượ
 |---|---|
 | Thể loại | Chức năng |
 | Đặc tả | Khi một bên gửi đề nghị hủy, chợ sẽ chuyển đề nghị đó kèm hạn trả lời cho bên còn lại. |
-| Fit criterion | ≥ 95% đề nghị được chuyển trong 1 phút (TS-03), đo bằng nhật ký trong 1 tháng chạy thử. 100% đề nghị hiện hạn trả lời là 24 giờ sau lúc gửi thông báo (TS-02). |
+| Fit criterion | ≥ 95% đề nghị được chuyển trong 1 phút (TS-03), đo bằng nhật ký trong 1 tháng chạy thử. 100% đề nghị hiện hạn trả lời là 24 giờ sau lúc gửi thông báo thành công (TS-02). 5/5 ca thử lỗi gửi quá 1 giờ (TS-07) chuyển sang "chờ xác minh". |
 | Nguồn, lý do | PV-07, PVC-08. Bên còn lại biết sớm để trả lời hoặc tìm người khác. |
 | Tương tác | Đóng góp cho REQ-16. |
 | Ưu tiên, ổn định | Chờ AHP. Dễ đổi: TS-02 chưa được người dùng xác nhận. |
@@ -125,7 +133,7 @@ Phần lớn ngưỡng dưới đây **do nhóm đề xuất**, chưa ai đượ
 |---|---|
 | Thể loại | Chức năng |
 | Đặc tả | Chợ sẽ chỉ chuyển giao dịch sang "đã hủy" trong các trường hợp có kết quả hủy ở bảng quyết định 3.2. |
-| Fit criterion | 12/12 cột hợp lệ của bảng quyết định cho đúng kết quả khi kiểm thử, mỗi cột ít nhất một ca. |
+| Fit criterion | 12/12 cột hợp lệ của bảng quyết định cho đúng kết quả khi kiểm thử, mỗi cột ít nhất một ca. Phải có ca không cọc nhưng đã trả đủ tiền mà bên còn lại im lặng đến hết hạn: kết quả là K5, không tự hủy. |
 | Nguồn, lý do | PV-07, Q15, X-04, X-05. Giao dịch không bị hủy một phía tùy ý, cũng không bị treo khi một bên im lặng. |
 | Tương tác | Xung đột yếu với REQ-12 (X-04), REQ-37 (X-03) và REQ-45 (X-05), đều đã có cách giải quyết. |
 | Ưu tiên, ổn định | Chờ AHP. Dễ đổi: tự hủy khi hết hạn là đề xuất của nhóm, khác ý P01. |
@@ -146,7 +154,7 @@ Phần lớn ngưỡng dưới đây **do nhóm đề xuất**, chưa ai đượ
 | Trường | Nội dung |
 |---|---|
 | Thể loại | Phi chức năng, hiệu năng |
-| Đặc tả | Chợ sẽ hiển thị trạng thái mới của tin trong 1 phút sau khi tin được giữ chỗ, hết giữ chỗ, chốt mua, mở bán lại hoặc đã bán. |
+| Đặc tả | Khi tin được giữ chỗ, hết giữ chỗ, chốt mua, mở bán lại hoặc đã bán, chợ sẽ hiển thị trạng thái mới trong 1 phút ở ít nhất 95% số lần và không quá 5 phút ở mọi lần. |
 | Fit criterion | ≥ 95% lần đổi trạng thái hiển thị trong 1 phút và 100% trong 5 phút (TS-04). Đo từ lúc sự kiện được ghi đến lúc trạng thái mới xuất hiện ở trang tìm kiếm, trong 1 tháng chạy thử. |
 | Nguồn, lý do | PVB-10, PVC-10, Q4, Q20. Người mua không mất công hỏi món đã có người nhận. |
 | Tương tác | Nhận đóng góp từ REQ-24, REQ-35 và REQ-37. |
@@ -157,8 +165,8 @@ Phần lớn ngưỡng dưới đây **do nhóm đề xuất**, chưa ai đượ
 | Trường | Nội dung |
 |---|---|
 | Thể loại | Phi chức năng, hiệu năng |
-| Đặc tả | Chợ sẽ trả kết quả duyệt trong 2 giờ cho mỗi tin được gửi từ 7h đến 22h. |
-| Fit criterion | ≥ 90% tin có kết quả trong 2 giờ (TS-05). Đo từ lúc người bán gửi tin đến lúc nhận kết quả đầu tiên (công khai, từ chối hoặc yêu cầu sửa), trong 1 tháng chạy thử. |
+| Đặc tả | Chợ sẽ trả kết quả duyệt trong 2 giờ cho ít nhất 90% số tin được gửi từ 7h đến trước 22h. |
+| Fit criterion | ≥ 90% tin có kết quả trong 2 giờ (TS-05). Đo từ lúc người bán gửi tin đến lúc nhận kết quả đầu tiên (công khai, từ chối hoặc yêu cầu sửa), trong 1 tháng chạy thử. Tin gửi lúc 21:59 được tính đến 23:59. |
 | Nguồn, lý do | PVB-02, LOG-04. Người bán cần bán kịp lúc (MT-01). |
 | Tương tác | Có thể mâu thuẫn với REQ-20 nếu mọi tin đều do người duyệt. Nhận đóng góp từ REQ-22 (X-09). |
 | Ưu tiên, ổn định | Chờ AHP. Dễ đổi: phụ thuộc phương án duyệt ở ND4. |
@@ -178,14 +186,14 @@ Phần lớn ngưỡng dưới đây **do nhóm đề xuất**, chưa ai đượ
 
 ### 3.1 Quy tắc và điều kiện
 
-**Phạm vi.** Giao dịch đã chốt mua, chưa hoàn tất, và có một bên muốn dừng. Bảng được xét tại một trong ba thời điểm: người mua dừng khi đang kiểm tra đồ, bên còn lại trả lời đề nghị hủy, hoặc hết hạn trả lời. Trước các thời điểm này, giao dịch ở trạng thái "chờ trả lời hủy".
+**Phạm vi.** Giao dịch đã chốt mua, chưa hoàn tất, và có một bên muốn dừng. Bảng được xét tại một trong ba thời điểm: người mua dừng khi đang kiểm tra đồ, bên còn lại trả lời đề nghị hủy, hoặc hết hạn trả lời. Trước các thời điểm này, giao dịch ở trạng thái "chờ trả lời hủy". Trường hợp gửi thông báo lỗi quá 1 giờ (TS-07) không xét bảng này mà chuyển thẳng sang "chờ xác minh".
 
 | Điều kiện | Nội dung |
 |---|---|
 | C1 | Người mua dừng vì đồ khác mô tả, khi đang kiểm tra và chưa thanh toán đủ, có ghi lý do và gửi ảnh (X-05) |
 | C2 | Bên còn lại đã trả lời trước hạn (TS-02) |
 | C3 | Bên còn lại đồng ý hủy |
-| C4 | Chưa trao tiền hoặc đồ: hai bên đã xác nhận chưa cọc, chưa có mốc nhận tiền và chưa có mốc nhận đồ |
+| C4 | Chưa trao tiền hoặc đồ: hai bên đã xác nhận chưa cọc, và chưa bên nào báo đã trao hoặc nhận tiền, đồ. Chỉ cần một bên báo thì C4 = F |
 
 **Vì sao C4 không chỉ xét tiền cọc.** Bản đầu của X-04 chỉ xét tiền cọc. Nếu làm như vậy, giao dịch không cọc nhưng người mua đã trả đủ tiền trước khi nhận (5/32 người ở Q12) vẫn có thể tự hủy khi một bên im lặng. A đã sửa X-04 ở ND1 cho khớp.
 
@@ -237,7 +245,7 @@ Dấu "–" nghĩa là điều kiện này không ảnh hưởng đến kết qu
 Giao dịch đã hủy vẫn có thể còn bất đồng về lý do hoặc tiền cọc. Bảng này áp dụng cho mọi giao dịch có kết quả K1, K2 hoặc K3, và không đổi trạng thái giao dịch. Bản ND1 mà B đã duyệt chỉ nêu quy tắc này cho X-05. Dùng cho cả K2 và K3 là **điểm mới**, A đã đồng ý.
 
 - **D1:** hai bên bất đồng về lý do hủy hoặc việc hoàn cọc.
-- **D2:** có đủ xác nhận của hai bên về những điểm cần xác nhận: lý do nếu là K1, việc hoàn cọc nếu có cọc hoặc tình trạng cọc chưa rõ.
+- **D2:** có đủ xác nhận của hai bên về những điểm cần xác nhận: lý do nếu là K1, việc hoàn cọc nếu có cọc hoặc tình trạng cọc chưa rõ. Nếu không có điểm nào cần xác nhận thì D2 = T. Ví dụ K3 khi chưa cọc và không có bất đồng thì kết thúc ngay (h3).
 
 | | h1 | h2 | h3 | h4 |
 |---|---|---|---|---|
@@ -266,9 +274,11 @@ Gộp h1 và h2 thành D1 = T, D2 = "–". Còn 3 cột, kiểm tra: 2 + 1 + 1 =
 
 ## 5. Câu hỏi cho B và C
 
-1. **TS-01 đến TS-05:** đồng ý các con số nhóm đề xuất không? Nếu giờ hẹn giao nhận đến trước khi hết 24 giờ của TS-02 thì có rút ngắn hạn trả lời không?
-2. **C4:** đồng ý mở rộng từ "chưa cọc" thành "chưa trao tiền hoặc đồ" không? X-04 ở ND1 đã được sửa theo.
-3. **Bảng 3.4:** đồng ý áp dụng cho mọi giao dịch đã hủy không?
+B đã đồng ý dùng thử TS-01 đến TS-06, C4 và bảng 3.4 trong nhận xét ở PR #4. Còn lại:
+
+1. **TS-05 và TS-07:** 10% số tin còn lại có cần hạn tối đa không? Gửi lại thông báo trong 1 giờ có hợp lý không?
+2. **C · C4:** đồng ý mở rộng từ "chưa cọc" thành "chưa trao tiền hoặc đồ" không? X-04 ở ND1 đã được sửa theo.
+3. **C · Bảng 3.4:** đồng ý áp dụng cho mọi giao dịch đã hủy không?
 4. **C:** ba thời điểm xét bảng ở 3.1 có khớp với kịch bản hủy của bạn không?
 
 ## 6. Tự kiểm theo đề
@@ -277,4 +287,5 @@ Gộp h1 và h2 thành D1 = T, D2 = "–". Còn 3 cột, kiểm tra: 2 + 1 + 1 =
 - [x] Cả 3 yêu cầu phi chức năng có fit criterion đo được
 - [x] Bảng quyết định không có hai cột trùng điều kiện mà khác kết quả
 - [ ] Mức ưu tiên lấy từ AHP (chờ ND4)
-- [ ] B và C duyệt các con số và bảng quyết định
+- [x] B nhận xét các con số và bảng quyết định (PR #4)
+- [ ] C duyệt các con số và bảng quyết định

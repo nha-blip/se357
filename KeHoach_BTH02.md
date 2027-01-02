@@ -122,7 +122,7 @@ Cả nhóm phải ghi được ít nhất 3 lỗi nhất quán thật. Mỗi ng�
 | Gốc cây rủi ro | Người mua đã chốt nhưng đến nơi không nhận được đồ | PVC-06, PVC-08 |
 | Số liệu cho rủi ro | Xem bảng mẫu số bên dưới | 4.3, 4.4 |
 | Ba phương án ở ND4 | Người duyệt từng tin trước khi đăng. Kiểm tra tự động, chỉ tin đáng ngờ mới chuyển cho người duyệt. Đăng ngay, xét lại khi có phản ánh. | LOG-04, VX2 |
-| Bảng quyết định | Xử lý đề nghị hủy theo X-04 và X-05: đồ khác mô tả, bên kia đồng ý, đã hết hạn trả lời, hai bên đã xác nhận chưa cọc | BTH01/LOG-02, LOG-15 |
+| Bảng quyết định | Xử lý đề nghị hủy theo X-04 và X-05: đồ khác mô tả, bên kia đồng ý, đã trả lời trước hạn, chưa trao tiền hoặc đồ (ND5) | BTH01/LOG-02, LOG-15 |
 | Chuyên biệt hóa trong ER | Tin đăng gồm tin bán, tin đổi, tin tặng | REQ-30, thuật ngữ 04 |
 | Trạng thái của Giao dịch | Giao dịch bắt đầu từ lúc chốt mua: Đã chốt mua, Đã nhận tiền, Đã nhận đồ, Chờ trả lời hủy, Chờ xác minh, Hoàn tất, Đã hủy. Đề nghị mua và giữ chỗ là vòng đời riêng. | Thuật ngữ v2, mục 25 và 31 |
 
